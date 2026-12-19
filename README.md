@@ -15,9 +15,9 @@ All team members are equal contributors to FabricEye 2.0.
 | Ayesha | [@ayeshabatool567](https://github.com/ayeshabatool567) | RAG |
 | Afaq | [@afaq-akram26](https://github.com/afaq-akram26) | Gemini + PDF |
 | Salman | [@SalmanHabib5618](https://github.com/SalmanHabib5618) | Testing |
-| Ikhtiar | — | Slides |
+| Ikhtiar | [@ikhtarzab-eng](https://github.com/ikhtarzab-eng) | Slides |
 
-> GitHub username for Ikhtiar will be added here once available.
+
 
 ## The Problem
 
@@ -98,7 +98,7 @@ Verdict:  PASS  /  REVIEW  /  REJECT
 | Ayesha | [@ayeshabatool567](https://github.com/ayeshabatool567) | RAG | Retrieval-augmented generation for fabric-quality knowledge and defect guidance |
 | Afaq | [@afaq-akram26](https://github.com/afaq-akram26) | Gemini + PDF | Gemini-based analysis and PDF quality report generation |
 | Salman | [@SalmanHabib5618](https://github.com/SalmanHabib5618) | Testing | Testing the inspection flow, defect cases and PASS/REVIEW/REJECT verdicts |
-| Ikhtiar | — | Slides | Hackathon presentation slides and demo story |
+| Ikhtiar | [@ikhtarzab-eng](https://github.com/ikhtarzab-eng) | Slides | Hackathon presentation slides and demo story |
 
 ## Today's Target — Saturday, 19 December 2026
 

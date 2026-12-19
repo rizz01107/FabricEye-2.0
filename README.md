@@ -85,3 +85,14 @@ The hackathon presentation for this project is included in this repository:
 **Muhammad Rizwan** — [@rizz01107](https://github.com/rizz01107)
 
 Built as a hackathon project to make fabric quality inspection faster, more consistent, and easier to act on.
+
+## Team
+
+| Name | Role |
+| --- | --- |
+| **Muhammad Rizwan** ([@rizz01107](https://github.com/rizz01107)) | Team Leader |
+| Amina | Team Member |
+| Ayesha | Team Member |
+| Afaq | Team Member |
+| Salman | Team Member |
+| Ikhtiar | Team Member |

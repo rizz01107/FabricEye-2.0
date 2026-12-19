@@ -96,3 +96,27 @@ Built as a hackathon project to make fabric quality inspection faster, more cons
 | Afaq | Team Member |
 | Salman | Team Member |
 | Ikhtiar | Team Member |
+
+## Roles & Tasks Plan
+
+| Team Member | Role / Task | Focus |
+| --- | --- | --- |
+| **Muhammad Rizwan** (Team Leader) | Model | Roboflow defect-detection model for hole, stain and tear; overall project direction and integration |
+| Amina | Frontend | Login, dashboard, image upload and result screens (HTML/CSS/JavaScript) |
+| Ayesha | RAG | Retrieval-augmented generation for fabric-quality knowledge and defect guidance |
+| Afaq | Gemini + PDF | Gemini-based analysis and PDF quality report generation |
+| Salman | Testing | Testing the inspection flow, defect cases and PASS/REVIEW/REJECT verdicts |
+| Ikhtiar | Slides | Hackathon presentation slides and demo story |
+
+## Today's Target — Saturday, 19 December 2026
+
+Get the core inspection flow working end to end:
+
+```text
+Upload fabric image  --->  Defect detection with bounding box  --->  Result
+```
+
+- [ ] Upload a fabric image from the dashboard
+- [ ] Run defect detection on the uploaded image
+- [ ] Show a bounding box around each detected defect (hole / stain / tear)
+- [ ] Display the inspection result with the PASS / REVIEW / REJECT verdict

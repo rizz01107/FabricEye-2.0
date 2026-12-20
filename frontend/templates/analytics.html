@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import empty %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+{% set s = data.summary %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 fe-reveal">
+  <div class="d-flex align-items-center gap-3"><img class="d-none d-md-block" src="{{ url_for('static', filename='assets/images/illustrations/dashboard-analytics.svg') }}" alt="" width="120" height="75"><div><h1 class="h3 mb-1">Analytics</h1><p class="text-secondary mb-0">Computed live from the inspection database</p></div></div>
+  <div class="btn-group" role="group" aria-label="Period">{% for d in [7, 30, 90, 365] %}<a class="btn btn-sm btn-ghost {{ 'active' if days == d }}" href="{{ url_for('analytics', days=d) }}" {{ 'aria-current=true' if days == d }}>{{ d }} days</a>{% endfor %}</div>
+</div>
+<div class="row g-3 mb-3">
+  {% for label, val, icon, cls in [('Inspections', s.total, 'clipboard-data', ''),
+      ('Pass rate', (s.passed / s.total * 100) if s.total else none, 'check2-circle', 'pass'),
+      ('Reject rate', (s.rejected / s.total * 100) if s.total else none, 'x-octagon', 'reject'),
+      ('Review rate', (s.review_total / s.total * 100) if s.total else none, 'hourglass-split', 'review')] %}
+  <div class="col-6 col-xl-3"><div class="card fe-stat fe-reveal {{ cls }}"><div class="fe-stat-icon"><i class="bi bi-{{ icon }}"></i></div><div class="fe-stat-label">{{ label }}</div>
+    <div class="fe-stat-value">{% if val is none %}–{% elif loop.first %}<span data-count="{{ val }}">{{ val }}</span>{% else %}<span data-count="{{ '%.1f'|format(val) }}" data-decimals="1">{{ '%.1f'|format(val) }}</span>%{% endif %}</div><span class="fe-spark"></span></div></div>
+  {% endfor %}
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-activity me-2"></i>Daily outcomes and average Quality Index</span></div><div class="card-body">{% if data.trends %}<div class="fe-chart lg"><canvas id="trendChart" role="img" aria-label="Daily outcomes"></canvas></div>{% else %}{{ empty('No data for this period.', 'activity') }}{% endif %}</div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-pie-chart me-2"></i>Severity of fused detections</span></div><div class="card-body">{% if data.severity %}<div class="fe-chart lg"><canvas id="sevChart" role="img" aria-label="Severity distribution"></canvas></div>{% else %}{{ empty('No defects recorded.', 'pie-chart') }}{% endif %}</div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-bar-chart me-2"></i>Defect types</span></div><div class="card-body">{% if data.defects %}<div class="fe-chart"><canvas id="defectChart" role="img" aria-label="Defects by type"></canvas></div>{% else %}{{ empty('No defects recorded.', 'bar-chart') }}{% endif %}</div></div></div>
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-intersect me-2"></i>Model comparison · detections by class</span></div><div class="card-body">{% if data.model_classes.labels %}<div class="fe-chart"><canvas id="modelClassChart" role="img" aria-label="Detections per class for each model"></canvas></div>{% else %}{{ empty('No model predictions recorded.', 'intersect') }}{% endif %}</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-grid-3x3 me-2"></i>Defect density heatmap</span></div><div class="card-body">
+    {% if data.density.total %}<div class="fe-grid-heat" id="densityGrid" role="img" aria-label="Where fused defect centres fall across all inspected images"></div>
+    <div class="d-flex align-items-center gap-2 mt-2 small text-secondary"><span>0</span><div class="fe-legend-bar flex-grow-1"></div><span>max</span></div>
+    <div class="small text-secondary mt-1">{{ data.density.total }} fused defect centres on an {{ data.density.n }}×{{ data.density.n }} grid; image coordinates normalised.</div>
+    {% else %}{{ empty('No defects recorded.', 'grid-3x3') }}{% endif %}
+  </div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-hdd-stack me-2"></i>Model runtime</span></div><div class="card-body">
+    {% if data.models %}<div class="fe-chart sm"><canvas id="modelRuntimeChart" role="img" aria-label="Successful and unsuccessful runs per model"></canvas></div>
+    <div class="small text-secondary mt-2">{% for m in data.models %}{{ m.model_source }} avg {{ m.avg_latency_ms or '–' }} ms{{ ' · ' if not loop.last }}{% endfor %}. Mean agreement {{ data.agreement.mean_agreement if data.agreement.n else 'n/a' }} ({{ data.agreement.n }} inspections with both models).</div>
+    {% else %}{{ empty('No runs recorded.', 'hdd-stack') }}{% endif %}
+  </div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-layers me-2"></i>By fabric type</span></div><div class="card-body p-0">
+    {% if data.by_fabric %}<div class="table-responsive"><table class="table"><thead><tr><th>Fabric</th><th class="text-end">n</th><th class="text-end">Pass</th><th class="text-end">Reject</th><th class="text-end">Review</th><th class="text-end">Avg QI</th></tr></thead>
+    <tbody>{% for r in data.by_fabric %}<tr><td>{{ fabric_types.get(r.fabric_type, r.fabric_type) }}</td><td class="text-end">{{ r.n }}</td><td class="text-end">{{ r.pass }}</td><td class="text-end">{{ r.reject }}</td><td class="text-end">{{ r.review }}</td><td class="text-end">{{ r.avg_qi }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}{{ empty('No data.') }}{% endif %}
+  </div></div></div>
+</div>
+<script type="application/json" id="chart-data">{{ {'trends': data.trends, 'defects': data.defects, 'severity': data.severity, 'models': data.models, 'model_classes': data.model_classes, 'density': data.density}|tojson }}</script>
+{% endblock %}

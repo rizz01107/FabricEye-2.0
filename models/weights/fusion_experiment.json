@@ -1,0 +1,16 @@
+{
+  "split": "val",
+  "images": 200,
+  "second_detector": "yolo_hflip_proxy",
+  "metric": "class-mean AP@0.5",
+  "results": {
+    "yolo_only": 0.4946,
+    "yolo_hflip_proxy_only": 0.4714,
+    "fused_wbf": 0.5041,
+    "fused_nms": 0.4761,
+    "fused_confidence": 0.4799
+  },
+  "selected_method": "wbf",
+  "roboflow_failures": 0,
+  "caveat": "Roboflow was not reachable/configured: the second detector is a horizontal-flip self-ensemble of the custom model. Rerun this script with Roboflow configured before relying on the selection."
+}

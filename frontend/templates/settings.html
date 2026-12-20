@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+{% set is_admin = current_user.role == 'admin' %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 fe-reveal">
+  <div><h1 class="h3 mb-1">Settings</h1><p class="text-secondary mb-0">{{ 'Changes are logged with your username.' if is_admin else 'Read-only: administrator rights are required to change settings.' }}</p></div>
+  {% if is_admin %}<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#userModal"><i class="bi bi-person-plus me-1"></i>Add user</button>{% endif %}
+</div>
+<div class="row g-3">
+  <div class="col-xl-6">
+    <div class="card mb-3 fe-reveal"><div class="card-header"><span><i class="bi bi-sliders me-2"></i>Inspection defaults</span></div><div class="card-body">
+      <form method="post" data-loading="Saving…"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="inspection">
+        <fieldset {{ 'disabled' if not is_admin }}>
+        <div class="mb-3"><label class="form-label" for="default_px_per_mm">Default scale calibration (px/mm)</label>
+          <input type="number" step="any" min="0.01" max="1000" class="form-control" id="default_px_per_mm" name="default_px_per_mm" value="{{ st.default_px_per_mm or '' }}">
+          <div class="form-text">Leave empty unless the camera geometry is fixed and measured. Physical dimensions are never shown without it.</div></div>
+        <div class="mb-3"><label class="form-label" for="fusion_method">Prediction fusion</label>
+          <select class="form-select" id="fusion_method" name="fusion_method">{% for k, v in [('wbf','Weighted Box Fusion (default, selected on validation)'),('nms','Non-Maximum Suppression'),('confidence','Confidence-based selection')] %}<option value="{{ k }}" {{ 'selected' if st.fusion_method == k }}>{{ v }}</option>{% endfor %}</select></div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Save</button></fieldset>
+      </form>
+    </div></div>
+    <div class="card mb-3 fe-reveal"><div class="card-header"><span><i class="bi bi-diagram-3 me-2"></i>Detection models</span></div><div class="card-body small">
+      <p><span class="fe-dot {{ 'ok' if models.roboflow.configured else 'off' }}"></span><strong>Roboflow:</strong> {{ 'configured' if models.roboflow.configured else 'not configured' }} ({{ models.roboflow.model_version }})<br>
+      Configure through environment variables only: <code>ROBOFLOW_API_KEY</code>, <code>ROBOFLOW_MODEL_ID</code>, <code>ROBOFLOW_MODEL_VERSION</code>, optional <code>ROBOFLOW_API_URL</code>. Keys are never shown or stored by the application.</p>
+      <p class="mb-0"><span class="fe-dot {{ 'ok' if models.yolo.trained else 'bad' }}"></span><strong>Custom YOLO:</strong> <span class="text-break">{{ models.yolo.weights }}</span> · {{ 'verified' if models.yolo.trained else 'missing/unverified' }} · confidence threshold {{ models.yolo.conf_threshold }}</p>
+    </div></div>
+    {% if is_admin %}
+    <div class="card fe-reveal"><div class="card-header"><span><i class="bi bi-people me-2"></i>Users</span></div><div class="card-body p-0"><div class="table-responsive">
+      <table class="table"><thead><tr><th>User</th><th>Name</th><th>Role</th><th>Last login</th></tr></thead><tbody>{% for u in users %}<tr><td class="fw-semibold">{{ u.username }}</td><td>{{ u.full_name }}</td><td><span class="badge text-bg-{{ 'primary' if u.role == 'admin' else 'secondary' }}">{{ u.role }}</span></td><td class="small">{{ u.last_login_at or '–' }}</td></tr>{% endfor %}</tbody></table>
+    </div></div></div>
+    <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <form method="post" data-loading="Creating…"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="user">
+        <div class="modal-header"><h2 class="modal-title h5" id="userModalTitle">Add user</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body row g-2">
+          <div class="col-md-6"><label class="form-label" for="new_username">Username</label><input class="form-control" id="new_username" name="new_username" required maxlength="64" autocomplete="off"></div>
+          <div class="col-md-6"><label class="form-label" for="new_full_name">Full name</label><input class="form-control" id="new_full_name" name="new_full_name" maxlength="80"></div>
+          <div class="col-md-6"><label class="form-label" for="new_role">Role</label><select class="form-select" id="new_role" name="new_role"><option value="inspector">inspector</option><option value="admin">admin</option></select></div>
+          <div class="col-md-6"><label class="form-label" for="new_password">Password</label><input class="form-control" type="password" id="new_password" name="new_password" required minlength="10" autocomplete="new-password"><div class="form-text">At least 10 characters.</div></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Create user</button></div>
+      </form>
+    </div></div></div>
+    {% endif %}
+  </div>
+  <div class="col-xl-6">
+    <div class="card fe-reveal"><div class="card-header"><span><i class="bi bi-clipboard2-check me-2"></i>Fabric acceptance profiles</span></div><div class="card-body">
+      <div class="d-flex gap-3 align-items-center mb-3"><img class="d-none d-sm-block" src="{{ url_for('static', filename='assets/images/illustrations/weaving-loom.svg') }}" alt="" width="140" height="92"><div class="alert alert-info small mb-0 flex-grow-1"><i class="bi bi-info-circle me-1"></i>{{ profiles.calibration.decision_limits }}</div></div>
+      {% for name, p in profiles.profiles.items() %}
+      <form method="post" class="border rounded-3 p-3 mb-3" data-confirm="Thresholds for '{{ p.label }}' change future decisions immediately." data-confirm-title="Update acceptance profile?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="profile"><input type="hidden" name="profile" value="{{ name }}">
+        <fieldset {{ 'disabled' if not is_admin }}>
+        <div class="d-flex justify-content-between align-items-center mb-2"><h3 class="h6 mb-0">{{ p.label }}</h3><code class="small">{{ name }}</code></div>
+        <div class="row g-2">
+          <div class="col-4"><label class="form-label small" for="pq-{{ name }}">Pass QI ≥</label><input class="form-control form-control-sm" id="pq-{{ name }}" name="pass_qi" type="number" step="any" min="0" max="100" value="{{ p.pass_qi }}"></div>
+          <div class="col-4"><label class="form-label small" for="rq-{{ name }}">Reject QI &lt;</label><input class="form-control form-control-sm" id="rq-{{ name }}" name="reject_qi" type="number" step="any" min="0" max="100" value="{{ p.reject_qi }}"></div>
+          <div class="col-4"><label class="form-label small" for="ar-{{ name }}">Max defect area</label><input class="form-control form-control-sm" id="ar-{{ name }}" name="max_defect_area_fraction" type="number" step="any" min="0.001" max="1" value="{{ p.max_defect_area_fraction }}"></div>
+          <div class="col-8 d-flex align-items-center"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="reject_on_critical" id="rc-{{ name }}" {{ 'checked' if p.reject_on_critical }}><label class="form-check-label small" for="rc-{{ name }}">Reject on confirmed critical defect</label></div></div>
+          <div class="col-4 text-end"><button class="btn btn-sm btn-outline-primary" type="submit">Save</button></div>
+        </div>
+        <div class="small text-secondary mt-1">Class severity overrides: {{ p.class_base_override or 'none' }}</div>
+        </fieldset>
+      </form>
+      {% endfor %}
+      <details class="small text-secondary"><summary>Severity size bands (calibrated from training data)</summary>
+        <table class="table table-sm mt-2"><thead><tr><th>Class</th><th class="text-end">p50</th><th class="text-end">p80</th><th class="text-end">p95</th></tr></thead><tbody>{% for c, q in profiles.size_quantiles.items() %}<tr><td>{{ c }}</td><td class="text-end">{{ q.p50 }}</td><td class="text-end">{{ q.p80 }}</td><td class="text-end">{{ q.p95 }}</td></tr>{% endfor %}</tbody></table>
+        Fraction of image area covered by the bounding box.</details>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

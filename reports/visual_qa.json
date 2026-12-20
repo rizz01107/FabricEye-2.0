@@ -1,0 +1,882 @@
+{
+  "results": [
+    {
+      "check": "desktop dashboard: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop dashboard: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop dashboard: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop dashboard: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop new_inspection: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop new_inspection: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop new_inspection: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop new_inspection: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop results: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop results: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop results: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop results: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop compare_models: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop compare_models: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop compare_models: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop compare_models: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop history: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop history: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop history: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop history: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop analytics: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop analytics: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop analytics: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop analytics: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop model_performance: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop model_performance: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop model_performance: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop model_performance: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop settings: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop settings: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop settings: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop settings: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "desktop not_found: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop not_found: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop not_found: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "desktop not_found: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop dashboard: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop dashboard: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop dashboard: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop dashboard: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop new_inspection: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop new_inspection: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop new_inspection: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop new_inspection: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop results: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop results: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop results: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop results: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop compare_models: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop compare_models: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop compare_models: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop compare_models: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop history: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop history: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop history: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop history: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop analytics: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop analytics: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop analytics: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop analytics: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop model_performance: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop model_performance: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop model_performance: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop model_performance: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop settings: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop settings: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop settings: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop settings: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "laptop not_found: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop not_found: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop not_found: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "laptop not_found: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet dashboard: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet dashboard: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet dashboard: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet dashboard: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet new_inspection: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet new_inspection: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet new_inspection: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet new_inspection: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet results: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet results: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet results: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet results: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet compare_models: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet compare_models: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet compare_models: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet compare_models: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet history: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet history: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet history: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet history: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet analytics: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet analytics: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet analytics: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet analytics: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet model_performance: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet model_performance: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet model_performance: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet model_performance: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet settings: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet settings: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet settings: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet settings: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "tablet not_found: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet not_found: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet not_found: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "tablet not_found: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile dashboard: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile dashboard: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile dashboard: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile dashboard: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile new_inspection: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile new_inspection: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile new_inspection: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile new_inspection: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile results: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile results: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile results: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile results: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile compare_models: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile compare_models: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile compare_models: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile compare_models: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile history: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile history: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile history: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile history: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile analytics: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile analytics: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile analytics: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile analytics: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile model_performance: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile model_performance: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile model_performance: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile model_performance: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile settings: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile settings: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile settings: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile settings: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "mobile not_found: no console errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile not_found: no failed requests",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile not_found: no broken images",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "mobile not_found: no horizontal overflow",
+      "status": "PASS",
+      "detail": "0px"
+    },
+    {
+      "check": "dashboard counter animates to the database value",
+      "status": "PASS",
+      "detail": "shown 9, db 9"
+    },
+    {
+      "check": "theme toggle switches to light",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "theme persists after reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "sidebar collapses",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "user dropdown opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "upload preview shows the selected image",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "scan animation runs while job is running",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "scan animation stops when job completes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "all 7 stages reach a terminal state",
+      "status": "PASS",
+      "detail": "['done', 'done', 'skipped', 'done', 'done', 'done', 'done']"
+    },
+    {
+      "check": "Roboflow stage honestly shown as skipped (not configured)",
+      "status": "PASS",
+      "detail": "['done', 'done', 'skipped', 'done', 'done', 'done', 'done']"
+    },
+    {
+      "check": "progress shows 7 of 7",
+      "status": "PASS",
+      "detail": "7 of 7 stages \u00b7 100%"
+    },
+    {
+      "check": "boxes drawn on the live image equal saved fused detections",
+      "status": "PASS",
+      "detail": "drawn 0, saved 0"
+    },
+    {
+      "check": "live verdict equals stored decision",
+      "status": "PASS",
+      "detail": "REVIEW"
+    },
+    {
+      "check": "viewer YOLO tab shows exactly the saved YOLO boxes",
+      "status": "PASS",
+      "detail": "0 vs 0"
+    },
+    {
+      "check": "compare slider visible in compare mode",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "viewer zoom in works",
+      "status": "PASS",
+      "detail": "196%"
+    },
+    {
+      "check": "viewer zoom reset works",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "report download produces a PDF",
+      "status": "PASS",
+      "detail": "FE-20261220-D0398C.pdf"
+    },
+    {
+      "check": "review confirmation modal opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "review recorded via modal + toast shown",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "history cards view toggle",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "history live search filters rows",
+      "status": "PASS",
+      "detail": "1"
+    },
+    {
+      "check": "settings add-user modal opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "keyboard focus is visible",
+      "status": "PASS",
+      "detail": "solid"
+    },
+    {
+      "check": "no console errors during interactions",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "reduced motion disables decorative animation",
+      "status": "PASS",
+      "detail": "0s"
+    },
+    {
+      "check": "reduced motion shows final counter value immediately",
+      "status": "PASS",
+      "detail": "10"
+    }
+  ],
+  "summary": {
+    "PASS": 171,
+    "FAIL": 0
+  },
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "laptop": [
+      1280,
+      800
+    ],
+    "tablet": [
+      820,
+      1180
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "browser": "Google Chrome (headless) via Playwright"
+}

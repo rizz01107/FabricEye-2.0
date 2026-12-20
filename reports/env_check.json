@@ -1,0 +1,229 @@
+{
+  "checks": [
+    {
+      "check": "Python version",
+      "status": "PASS",
+      "detail": "3.13.18"
+    },
+    {
+      "check": "package flask",
+      "status": "PASS",
+      "detail": "3.1.3"
+    },
+    {
+      "check": "package flask_wtf",
+      "status": "PASS",
+      "detail": "1.3.0"
+    },
+    {
+      "check": "package werkzeug",
+      "status": "PASS",
+      "detail": "installed"
+    },
+    {
+      "check": "package requests",
+      "status": "PASS",
+      "detail": "2.34.2"
+    },
+    {
+      "check": "package numpy",
+      "status": "PASS",
+      "detail": "2.5.3"
+    },
+    {
+      "check": "package cv2",
+      "status": "PASS",
+      "detail": "5.0.0"
+    },
+    {
+      "check": "package PIL",
+      "status": "PASS",
+      "detail": "13.0.0"
+    },
+    {
+      "check": "package skimage",
+      "status": "PASS",
+      "detail": "0.26.0"
+    },
+    {
+      "check": "package sklearn",
+      "status": "PASS",
+      "detail": "1.9.1"
+    },
+    {
+      "check": "package joblib",
+      "status": "PASS",
+      "detail": "1.6.0"
+    },
+    {
+      "check": "package imagehash",
+      "status": "PASS",
+      "detail": "5.0.3"
+    },
+    {
+      "check": "package torch",
+      "status": "PASS",
+      "detail": "2.16.0+cu132"
+    },
+    {
+      "check": "package torchvision",
+      "status": "PASS",
+      "detail": "0.29.2+cu132"
+    },
+    {
+      "check": "package ultralytics",
+      "status": "PASS",
+      "detail": "8.4.250"
+    },
+    {
+      "check": "package fpdf",
+      "status": "PASS",
+      "detail": "2.9.0"
+    },
+    {
+      "check": "package yaml",
+      "status": "PASS",
+      "detail": "6.0.3"
+    },
+    {
+      "check": "package matplotlib",
+      "status": "PASS",
+      "detail": "3.11.2"
+    },
+    {
+      "check": "package pypdf",
+      "status": "PASS",
+      "detail": "5.9.0"
+    },
+    {
+      "check": "package gunicorn",
+      "status": "PASS",
+      "detail": "27.0.1"
+    },
+    {
+      "check": "package dotenv",
+      "status": "PASS",
+      "detail": "installed"
+    },
+    {
+      "check": "pip check (dependency conflicts)",
+      "status": "PASS",
+      "detail": "No broken requirements found."
+    },
+    {
+      "check": "GPU / CUDA available",
+      "status": "WARN",
+      "detail": "cuda=False (torch 2.16.0+cu132); CPU-only environment"
+    },
+    {
+      "check": "CPU fallback (torch matmul on CPU)",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "check": "Disk space",
+      "status": "PASS",
+      "detail": "50.8 GB free"
+    },
+    {
+      "check": "Available memory",
+      "status": "PASS",
+      "detail": "7.3 GB available"
+    },
+    {
+      "check": "Environment: FABRICEYE_SECRET_KEY",
+      "status": "WARN",
+      "detail": "not set (random key per start; set in production)"
+    },
+    {
+      "check": "Environment: Roboflow variables",
+      "status": "WARN",
+      "detail": "not configured (Model A disabled; app flags REVIEW)"
+    },
+    {
+      "check": "file app.py",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file config.py",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file requirements.txt",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file .env.example",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/best.pt",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/last.pt",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/model_metadata.json",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/calibration.json",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/evaluation.json",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file models/weights/anomaly_iforest.joblib",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file ai_engine/quality_profiles.json",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file datasets/fabriceye.yaml",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file frontend/static/vendor/bootstrap.min.css",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "file frontend/static/vendor/chart.umd.min.js",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check": "Application startup (factory + /api/health)",
+      "status": "PASS",
+      "detail": {
+        "database": true,
+        "roboflow_configured": false,
+        "status": "ok",
+        "yolo_trained": true
+      }
+    }
+  ],
+  "summary": {
+    "PASS": 40,
+    "WARN": 3,
+    "FAIL": 0
+  }
+}

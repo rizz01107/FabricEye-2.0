@@ -1,0 +1,243 @@
+{
+  "evaluated_at": "2026-12-20T11:50:14",
+  "split": "test",
+  "test_images": 530,
+  "test_instances": 648,
+  "conf_threshold": 0.149,
+  "iou_nms": 0.6,
+  "calibration": {
+    "conf_threshold": 0.149,
+    "val_mean_f1_at_threshold": 0.4566,
+    "method": "argmax of class-mean F1 curve on validation split",
+    "split": "val",
+    "val_mAP50": 0.4326,
+    "val_mAP50_95": 0.2082
+  },
+  "overall": {
+    "precision": 0.4649,
+    "recall": 0.5074,
+    "f1": 0.4852,
+    "mAP50": 0.495,
+    "mAP50-95": 0.2138,
+    "false_negative_rate": 0.4926,
+    "false_discovery_rate": 0.5351
+  },
+  "per_class": [
+    {
+      "name": "hole",
+      "instances": 148,
+      "precision": 0.6716,
+      "recall": 0.8108,
+      "f1": 0.7347,
+      "ap50": 0.8095,
+      "ap50-95": 0.428,
+      "fnr": 0.1892
+    },
+    {
+      "name": "stain",
+      "instances": 165,
+      "precision": 0.6036,
+      "recall": 0.646,
+      "f1": 0.6241,
+      "ap50": 0.6688,
+      "ap50-95": 0.2982,
+      "fnr": 0.354
+    },
+    {
+      "name": "knot",
+      "instances": 107,
+      "precision": 0.4918,
+      "recall": 0.8411,
+      "f1": 0.6207,
+      "ap50": 0.7744,
+      "ap50-95": 0.3093,
+      "fnr": 0.1589
+    },
+    {
+      "name": "line",
+      "instances": 71,
+      "precision": 0.3121,
+      "recall": 0.4648,
+      "f1": 0.3734,
+      "ap50": 0.3967,
+      "ap50-95": 0.1232,
+      "fnr": 0.5352
+    },
+    {
+      "name": "thread_defect",
+      "instances": 106,
+      "precision": 0.4655,
+      "recall": 0.3396,
+      "f1": 0.3927,
+      "ap50": 0.3438,
+      "ap50-95": 0.1475,
+      "fnr": 0.6604
+    },
+    {
+      "name": "broken_yarn",
+      "instances": 34,
+      "precision": 0.4315,
+      "recall": 0.1765,
+      "f1": 0.2505,
+      "ap50": 0.2074,
+      "ap50-95": 0.0773,
+      "fnr": 0.8235
+    },
+    {
+      "name": "foreign_body",
+      "instances": 17,
+      "precision": 0.2783,
+      "recall": 0.2731,
+      "f1": 0.2757,
+      "ap50": 0.2643,
+      "ap50-95": 0.1131,
+      "fnr": 0.7269
+    }
+  ],
+  "weak_classes": [
+    "broken_yarn",
+    "foreign_body"
+  ],
+  "image_level": {
+    "defective_images": 514,
+    "clean_images": 16,
+    "tp": 432,
+    "fn": 82,
+    "fp": 0,
+    "tn": 16,
+    "image_recall": 0.8405,
+    "image_false_positive_rate": 0.0,
+    "note": "only 16 defect-free test images; image-level FPR estimate is very uncertain"
+  },
+  "confusion_matrix": {
+    "labels": [
+      "hole",
+      "stain",
+      "knot",
+      "line",
+      "thread_defect",
+      "broken_yarn",
+      "foreign_body",
+      "background"
+    ],
+    "matrix": [
+      [
+        129,
+        2,
+        1,
+        0,
+        4,
+        0,
+        2,
+        2857
+      ],
+      [
+        5,
+        130,
+        0,
+        0,
+        5,
+        12,
+        0,
+        3912
+      ],
+      [
+        1,
+        4,
+        93,
+        0,
+        13,
+        0,
+        0,
+        1839
+      ],
+      [
+        1,
+        2,
+        0,
+        50,
+        13,
+        0,
+        0,
+        4296
+      ],
+      [
+        3,
+        5,
+        1,
+        4,
+        44,
+        1,
+        3,
+        5354
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        20,
+        1,
+        1849
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        9,
+        1713
+      ],
+      [
+        8,
+        21,
+        12,
+        17,
+        20,
+        1,
+        2,
+        0
+      ]
+    ],
+    "note": "rows: predicted, columns: true (Ultralytics convention)"
+  },
+  "latency": {
+    "device": "cpu (2 cores)",
+    "imgsz": 416,
+    "mean_ms": 46.1,
+    "p50_ms": 43.5,
+    "p95_ms": 63.3,
+    "n": 527
+  },
+  "model_size_mb": 5.47,
+  "memory": {
+    "peak_rss_mb": 1344.1,
+    "gpu": "not available"
+  },
+  "weights_sha256": "ad6676f24cf6653120a9aa2aa46cd3243cae17866d90cdcd86033f0d1c0eeca0",
+  "findings": [
+    "Test mAP50 0.495, mAP50-95 0.214 on 648 boxes in 530 images.",
+    "Weak classes (AP50 < half of overall mAP50 or recall < 0.3): broken_yarn, foreign_body.",
+    "Train/val loss gap at final epoch (box+cls): 0.556. Validation loss exceeds training loss noticeably: some overfitting or distribution shift.",
+    "Training ran 15 epochs on CPU; metrics were still improving at the last epoch, so more epochs (or GPU training) would likely help.",
+    "Image-level FPR rests on very few defect-free test images and should not be relied on."
+  ],
+  "figures": [
+    "confusion_matrix_normalized.svg",
+    "confusion_matrix.svg",
+    "BoxPR_curve.svg",
+    "BoxF1_curve.svg",
+    "results.svg"
+  ],
+  "deployed_inference_setting_test": {
+    "agnostic_nms": true,
+    "mAP50": 0.4847,
+    "mAP50-95": 0.2093,
+    "precision_mean_at_best_f1": 0.503,
+    "recall_mean_at_best_f1": 0.4858,
+    "note": "The app runs class-agnostic NMS (chosen on validation). Headline metrics above use standard class-aware NMS."
+  }
+}

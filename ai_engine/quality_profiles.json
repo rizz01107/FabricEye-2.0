@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "classes": [
+    "hole",
+    "stain",
+    "knot",
+    "line",
+    "thread_defect",
+    "broken_yarn",
+    "foreign_body"
+  ],
+  "class_base_severity": {
+    "hole": 4,
+    "broken_yarn": 3,
+    "line": 3,
+    "stain": 2,
+    "thread_defect": 2,
+    "knot": 1,
+    "foreign_body": 1
+  },
+  "size_quantiles": {
+    "hole": {
+      "p50": 0.028024,
+      "p80": 0.144741,
+      "p95": 0.450192,
+      "n": 776
+    },
+    "stain": {
+      "p50": 0.025613,
+      "p80": 0.095219,
+      "p95": 0.256153,
+      "n": 891
+    },
+    "knot": {
+      "p50": 0.001822,
+      "p80": 0.003469,
+      "p95": 0.006614,
+      "n": 546
+    },
+    "line": {
+      "p50": 0.046672,
+      "p80": 0.135595,
+      "p95": 0.197404,
+      "n": 410
+    },
+    "thread_defect": {
+      "p50": 0.030528,
+      "p80": 0.080095,
+      "p95": 0.196712,
+      "n": 486
+    },
+    "broken_yarn": {
+      "p50": 0.100887,
+      "p80": 0.194768,
+      "p95": 0.328163,
+      "n": 258
+    },
+    "foreign_body": {
+      "p50": 0.071459,
+      "p80": 0.221555,
+      "p95": 0.529604,
+      "n": 112
+    }
+  },
+  "severity_score": {
+    "class_weight": 12,
+    "size_weight": 12,
+    "cluster_bonus": 10,
+    "elongation_bonus": 4,
+    "bands": {
+      "minor": 0,
+      "moderate": 30,
+      "major": 50,
+      "critical": 70
+    }
+  },
+  "provisional_confidence": 0.4,
+  "penalty_points": {
+    "minor": 1,
+    "moderate": 2,
+    "major": 3,
+    "critical": 4
+  },
+  "qi_points_scale": 6.0,
+  "review": {
+    "agreement_min": 0.5,
+    "class_conflicts_max": 0,
+    "inspection_confidence_min": 0.45,
+    "anomaly_fraction_without_detections": 0.15
+  },
+  "four_point_inches": [
+    3,
+    6,
+    9
+  ],
+  "profiles": {
+    "general": {
+      "label": "General woven/knit (default)",
+      "class_base_override": {},
+      "pass_qi": 80,
+      "reject_qi": 55,
+      "reject_on_critical": true,
+      "max_defect_area_fraction": 0.3,
+      "points_per_100sqyd_limit": 40
+    },
+    "denim": {
+      "label": "Denim / heavy cotton",
+      "class_base_override": {
+        "knot": 1,
+        "line": 2
+      },
+      "pass_qi": 75,
+      "reject_qi": 50,
+      "reject_on_critical": true,
+      "max_defect_area_fraction": 0.4,
+      "points_per_100sqyd_limit": 50
+    },
+    "knit": {
+      "label": "Knitted fabric",
+      "class_base_override": {
+        "thread_defect": 3
+      },
+      "pass_qi": 80,
+      "reject_qi": 55,
+      "reject_on_critical": true,
+      "max_defect_area_fraction": 0.3,
+      "points_per_100sqyd_limit": 40
+    },
+    "premium": {
+      "label": "Premium / silk / patterned apparel",
+      "class_base_override": {
+        "stain": 3,
+        "knot": 2,
+        "foreign_body": 2
+      },
+      "pass_qi": 90,
+      "reject_qi": 70,
+      "reject_on_critical": true,
+      "max_defect_area_fraction": 0.15,
+      "points_per_100sqyd_limit": 20
+    }
+  },
+  "calibration": {
+    "size_quantiles": "Calibrated: per-class percentiles of training-split box area (fraction of image area).",
+    "yolo_confidence_threshold": "Calibrated on validation split (F1-optimal), stored in models/weights/calibration.json.",
+    "decision_limits": "NOT calibrated against production outcomes: pass_qi, reject_qi, max_defect_area_fraction and review thresholds are documented engineering defaults. The datasets contain no accept/reject labels. Calibrate with your own inspected rolls before production use (Settings page).",
+    "four_point": "ASTM D5430-style 4-point length bands (3/6/9 inch). Used only when a px/mm scale calibration is set."
+  }
+}

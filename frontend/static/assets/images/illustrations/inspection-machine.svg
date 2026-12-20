@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+  <title id="t">Automated fabric inspection machine</title>
+  <desc id="d">Original illustration: a camera gantry scans fabric moving between two rollers.</desc>
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".75"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a66"/><stop offset="1" stop-color="#1c2638"/></linearGradient>
+    <pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#1e3a66"/><path d="M0 3h12M0 9h12" stroke="#2c5594" stroke-width="2"/><path d="M3 0v12M9 0v12" stroke="#244a80" stroke-width="1.5"/></pattern>
+  </defs>
+  <rect width="640" height="420" fill="none"/>
+  <!-- frame -->
+  <rect x="70" y="80" width="18" height="270" rx="4" fill="url(#metal)"/>
+  <rect x="552" y="80" width="18" height="270" rx="4" fill="url(#metal)"/>
+  <rect x="60" y="70" width="520" height="26" rx="8" fill="url(#metal)"/>
+  <!-- camera head on gantry -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 300 0; 0 0" dur="7s" repeatCount="indefinite"/>
+    <rect x="150" y="96" width="44" height="34" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="172" cy="113" r="9" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="172" cy="113" r="3" fill="#22d3ee"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <polygon points="160,130 184,130 214,258 130,258" fill="url(#beam)"/>
+  </g>
+  <!-- rollers and fabric -->
+  <ellipse cx="120" cy="300" rx="34" ry="34" fill="#16243d" stroke="#3b82f6" stroke-width="2"/>
+  <ellipse cx="520" cy="300" rx="34" ry="34" fill="#16243d" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M120 266 L520 266 L520 278 L120 278 Z" fill="url(#weave)"/>
+  <rect x="120" y="258" width="400" height="14" fill="url(#weave)" opacity=".95"/>
+  <circle cx="120" cy="300" r="10" fill="#3b82f6"><animateTransform attributeName="transform" type="rotate" values="0 120 300;360 120 300" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cx="520" cy="300" r="10" fill="#3b82f6"><animateTransform attributeName="transform" type="rotate" values="0 520 300;360 520 300" dur="3s" repeatCount="indefinite"/></circle>
+  <!-- control panel -->
+  <rect x="250" y="320" width="140" height="70" rx="10" fill="#0f172a" stroke="#334155"/>
+  <rect x="262" y="332" width="70" height="44" rx="4" fill="#0b1220" stroke="#22d3ee" stroke-opacity=".5"/>
+  <polyline points="266,368 280,356 292,362 304,346 318,350 328,340" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="352" cy="344" r="6" fill="#22c55e"/><circle cx="370" cy="344" r="6" fill="#f59e0b"/><circle cx="352" cy="364" r="6" fill="#ef4444"/>
+  <text x="320" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#64748b">Illustration</text>
+</svg>

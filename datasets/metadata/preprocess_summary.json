@@ -1,0 +1,66 @@
+{
+  "images_written": 3530,
+  "corrupt_images": 0,
+  "invalid_annotations": 0,
+  "invalid_annotation_examples": [],
+  "clipped_boxes": 2,
+  "degenerate_boxes_removed": 1,
+  "polygons_converted_to_boxes": 3554,
+  "empty_label_images_kept_as_background": 100,
+  "dropped_images": {
+    "rf_fabric_fvlhp_hammad: contains dropped class": 251
+  },
+  "identical_phash_images": 437,
+  "near_duplicate_groups": 581,
+  "images_in_multi_member_groups": 1859,
+  "leakage_groups_total": 2252,
+  "resolutions": {
+    "640x640": 3781
+  },
+  "original_class_counts": {
+    "rf_textile_hammad": {
+      "Stain": 811,
+      "Knot": 767,
+      "Line": 554,
+      "Hole": 954
+    },
+    "rf_fabric_fvlhp_hammad": {
+      "fil tire ou gros": 599,
+      "defaut": 306,
+      "Tache": 302,
+      "Cassure": 306
+    },
+    "rf_tilda_patterned": {
+      "Hole-Defect": 116,
+      "Stain-Defect": 106,
+      "Thread-Defect": 103,
+      "Foreign-Body-Defect": 149
+    }
+  },
+  "unified_box_counts": {
+    "stain": 1219,
+    "knot": 767,
+    "line": 554,
+    "hole": 1070,
+    "thread_defect": 697,
+    "broken_yarn": 306,
+    "foreign_body": 149
+  },
+  "unified_classes": [
+    "hole",
+    "stain",
+    "knot",
+    "line",
+    "thread_defect",
+    "broken_yarn",
+    "foreign_body"
+  ],
+  "merge_notes": [
+    "'Tache' (FR) and 'Stain-Defect' merged into 'stain': same physical defect, different language/naming.",
+    "'fil tire ou gros' (pulled or thick thread) and TILDA 'Thread-Defect' merged into 'thread_defect': both are thread-level structural anomalies; TILDA does not separate pulled from thick threads.",
+    "'Line' (Textile) kept separate from 'thread_defect': it labels long weaving bars across the fabric, not single-thread faults.",
+    "'Cassure' kept as 'broken_yarn' rather than merged with 'hole': break of yarn without a through-hole in the source annotations.",
+    "Generic 'defaut' (FR 'defect') is not a defect type; images with it are excluded rather than relabelled."
+  ],
+  "near_dup_hamming_threshold": 6
+}

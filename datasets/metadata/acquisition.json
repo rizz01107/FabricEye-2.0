@@ -1,0 +1,87 @@
+{
+  "run_at": "2026-12-20T09:49:30+0500",
+  "sources": [
+    {
+      "id": "rf_textile_hammad",
+      "name": "Textile (textile-cjszl-ehmyw)",
+      "original_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+      "mirror_repo": "https://github.com/hammadmehdi72/Fabric-Defect.git",
+      "license": "CC BY 4.0",
+      "include": true,
+      "status": "ok",
+      "commit": "a76aa0b129f9a4b89acd8888e266b8891a42e504",
+      "subdir": "Textile.yolov11",
+      "files_images": 2130,
+      "real_images": 2130,
+      "lfs_pointers_or_invalid": 0
+    },
+    {
+      "id": "rf_fabric_fvlhp_hammad",
+      "name": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+      "original_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+      "mirror_repo": "https://github.com/hammadmehdi72/Fabric-Defect.git",
+      "license": "CC BY 4.0",
+      "include": true,
+      "status": "ok",
+      "commit": "a76aa0b129f9a4b89acd8888e266b8891a42e504",
+      "subdir": "fabric defect.coco",
+      "files_images": 1151,
+      "real_images": 1151,
+      "lfs_pointers_or_invalid": 0
+    },
+    {
+      "id": "rf_tilda_patterned",
+      "name": "Patterned Fabric TILDA v2",
+      "original_url": "https://universe.roboflow.com/tilda-fabric-defect-detection-and-classification/patterned-fabric-tilda/dataset/2",
+      "mirror_repo": "https://github.com/AyeshaImran-61/TexInspect-AI.git",
+      "license": "CC BY 4.0",
+      "include": true,
+      "status": "ok",
+      "commit": "32e491be616c51102bd4fd438ff004b501c04984",
+      "subdir": "data/raw",
+      "files_images": 500,
+      "real_images": 500,
+      "lfs_pointers_or_invalid": 0
+    },
+    {
+      "id": "rf_fabric_lbvbi_zaighum",
+      "name": "fabric-defect-detection-lbvbi v5",
+      "original_url": "https://universe.roboflow.com/zaighum-ua10k/fabric-defect-detection-lbvbi/dataset/5",
+      "mirror_repo": "https://github.com/zaighum470/FYP-Fabrics-Defects-Detection-System.git",
+      "license": "Public Domain",
+      "include": false,
+      "status": "excluded",
+      "reason": "Images stored as Git LFS objects; LFS downloads are refused by this session's network proxy (only pointer files were obtained). Labels alone are unusable."
+    },
+    {
+      "id": "rf_fabric_nttpo",
+      "name": "fabric-defect-nttpo v1",
+      "original_url": "https://universe.roboflow.com/-0fwbz/fabric-defect-nttpo/dataset/1",
+      "mirror_repo": "https://github.com/Pavitha1119/fabric-defects-detection-edge.git",
+      "license": "CC BY 4.0",
+      "include": false,
+      "status": "excluded",
+      "reason": "Class names are '1', '2', '3', 'defect' with no documented meaning; cannot be mapped to a defect taxonomy without guessing."
+    },
+    {
+      "id": "jaffar_unlicensed",
+      "name": "jaffarsaadiq-dev dataset (hole/stain/tear/thread, 3983 images)",
+      "original_url": null,
+      "mirror_repo": "https://github.com/jaffarsaadiq-dev/Fabric-Defect-Detection-System.git",
+      "license": "Unknown (repo README declares MIT for code; image origin undocumented)",
+      "include": false,
+      "status": "excluded",
+      "reason": "No verifiable licence or provenance for the images."
+    },
+    {
+      "id": "blocked_hosts",
+      "name": "Kaggle (AITEX, fabric stain), Zenodo (LUSITANOv2), Hugging Face, MVTec AD, Roboflow Universe direct download",
+      "original_url": null,
+      "mirror_repo": null,
+      "license": null,
+      "include": false,
+      "status": "excluded",
+      "reason": "Hosts refused by this session's network policy (HTTP 403 connect_rejected) on 2026-12-20."
+    }
+  ]
+}

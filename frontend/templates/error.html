@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% macro body() %}
+<div class="text-center py-5 fe-reveal">
+  <div class="display-3 fw-bold text-grad">{{ code }}</div>
+  <p class="lead mt-2">{{ message }}</p>
+  <a class="btn btn-primary mt-2" href="{{ url_for('index') }}"><i class="bi bi-house me-1"></i>Back to dashboard</a>
+</div>
+{% endmacro %}
+{% block content %}{{ body() }}{% endblock %}
+{% block public %}<div class="container">{{ body() }}</div>{% endblock %}

@@ -1,0 +1,70 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "images": {
+    "train": 2470,
+    "val": 530,
+    "test": 530
+  },
+  "groups": {
+    "train": 1511,
+    "val": 373,
+    "test": 368
+  },
+  "boxes_per_class": {
+    "train": {
+      "stain": 891,
+      "knot": 546,
+      "line": 410,
+      "hole": 776,
+      "thread_defect": 486,
+      "broken_yarn": 258,
+      "foreign_body": 112
+    },
+    "val": {
+      "stain": 163,
+      "line": 73,
+      "hole": 146,
+      "knot": 114,
+      "thread_defect": 105,
+      "broken_yarn": 14,
+      "foreign_body": 20
+    },
+    "test": {
+      "stain": 165,
+      "hole": 148,
+      "line": 71,
+      "knot": 107,
+      "broken_yarn": 34,
+      "thread_defect": 106,
+      "foreign_body": 17
+    }
+  },
+  "images_per_source": {
+    "train": {
+      "rf_textile_hammad": 1467,
+      "rf_fabric_fvlhp_hammad": 671,
+      "rf_tilda_patterned": 332
+    },
+    "val": {
+      "rf_textile_hammad": 332,
+      "rf_fabric_fvlhp_hammad": 109,
+      "rf_tilda_patterned": 89
+    },
+    "test": {
+      "rf_textile_hammad": 331,
+      "rf_fabric_fvlhp_hammad": 120,
+      "rf_tilda_patterned": 79
+    }
+  },
+  "background_images": {
+    "train": 67,
+    "val": 17,
+    "test": 16
+  },
+  "leaking_groups": 0
+}

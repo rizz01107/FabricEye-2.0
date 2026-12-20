@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import empty %}
+{% block title %}Model performance{% endblock %}
+{% block content %}
+{% set y = models.yolo %}{% set md = y.metadata %}{% set ev = models.evaluation %}
+<div class="mb-3 fe-reveal"><h1 class="h3 mb-1">Model performance</h1><p class="text-secondary mb-0">All figures are read from evaluation artefacts produced by the training pipeline.</p></div>
+<div class="row g-3 mb-3">
+  {% if ev %}
+  {% for k, label in [('precision','Precision'),('recall','Recall'),('f1','F1'),('mAP50','mAP@50'),('mAP50-95','mAP@50:95')] %}
+  <div class="col-6 col-md-4 col-xl"><div class="card fe-stat fe-reveal"><div class="fe-stat-label">{{ label }} · test</div><div class="fe-stat-value" data-count="{{ '%.3f'|format(ev.overall[k]) }}" data-decimals="3">{{ '%.3f'|format(ev.overall[k]) }}</div><span class="fe-spark"></span></div></div>
+  {% endfor %}
+  {% else %}<div class="col-12"><div class="card"><div class="card-body">{{ empty('Not evaluated yet (python -m training.evaluate).', 'cpu') }}</div></div></div>{% endif %}
+</div>
+{% if ev %}
+{% if ev.deployed_inference_setting_test %}{% set dep = ev.deployed_inference_setting_test %}<div class="alert alert-info small fe-reveal"><i class="bi bi-info-circle me-1"></i>Deployed inference uses class-agnostic NMS (chosen on validation to avoid double-counting one defect): test mAP@50 {{ '%.3f'|format(dep.mAP50) }}, mAP@50:95 {{ '%.3f'|format(dep['mAP50-95']) }}, P {{ '%.3f'|format(dep.precision_mean_at_best_f1) }}, R {{ '%.3f'|format(dep.recall_mean_at_best_f1) }}. Figures above use standard class-aware NMS. {{ ev.test_images }} test images, {{ ev.test_instances }} boxes; confidence threshold {{ ev.conf_threshold }}.</div>{% endif %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-bar-chart-steps me-2"></i>Per-class results (test set)</span></div><div class="card-body"><div class="fe-chart lg"><canvas id="perClassChart" role="img" aria-label="AP50, precision and recall per class"></canvas></div></div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-bullseye me-2"></i>F1 by class</span></div><div class="card-body"><div class="fe-chart lg"><canvas id="radarChart" role="img" aria-label="F1 per class"></canvas></div></div></div></div>
+</div>
+<div class="card mb-3 fe-reveal"><div class="card-header"><span><i class="bi bi-table me-2"></i>Per-class table</span><span class="small text-secondary">weak = AP50 below half of overall mAP50, or recall below 0.3</span></div><div class="card-body p-0"><div class="table-responsive">
+  <table class="table align-middle"><thead><tr><th>Class</th><th class="text-end">Boxes</th><th class="text-end">Precision</th><th class="text-end">Recall</th><th class="text-end">F1</th><th class="text-end">AP50</th><th class="text-end">AP50-95</th><th class="text-end">FNR</th></tr></thead>
+  <tbody>{% for c in ev.per_class %}<tr class="{{ 'table-warning' if c.name in ev.weak_classes }}"><td class="fw-semibold">{{ c.name }}{% if c.name in ev.weak_classes %} <span class="badge text-bg-warning">weak</span>{% endif %}</td><td class="text-end">{{ c.instances }}</td><td class="text-end">{{ '%.3f'|format(c.precision) }}</td><td class="text-end">{{ '%.3f'|format(c.recall) }}</td><td class="text-end">{{ '%.3f'|format(c.f1) }}</td><td class="text-end">{{ '%.3f'|format(c.ap50) }}</td><td class="text-end">{{ '%.3f'|format(c['ap50-95']) }}</td><td class="text-end">{{ '%.3f'|format(c.fnr) }}</td></tr>{% endfor %}</tbody></table>
+</div><div class="small text-secondary p-3">Image level: {{ ev.image_level.tp }} of {{ ev.image_level.defective_images }} defective test images flagged (recall {{ ev.image_level.image_recall }}); {{ ev.image_level.fp }} of {{ ev.image_level.clean_images }} clean images flagged. {{ ev.image_level.note }}. CPU latency {{ ev.latency.mean_ms }} ms/img (p95 {{ ev.latency.p95_ms }}) · model {{ ev.model_size_mb }} MB.</div></div></div>
+{% endif %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-graph-up me-2"></i>Validation metrics per epoch</span></div><div class="card-body">{% if training %}<div class="fe-chart"><canvas id="trainMetricChart" role="img" aria-label="Validation metrics by epoch"></canvas></div>{% else %}{{ empty('No training log found.', 'graph-up') }}{% endif %}</div></div></div>
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-graph-down me-2"></i>Losses per epoch</span></div><div class="card-body">{% if training %}<div class="fe-chart"><canvas id="trainLossChart" role="img" aria-label="Training and validation losses by epoch"></canvas></div>{% else %}{{ empty('No training log found.', 'graph-down') }}{% endif %}</div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  {% if ev %}<div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-grid-3x3-gap me-2"></i>Confusion matrix (test)</span></div><div class="card-body text-center"><img class="img-fluid rounded bg-white p-2" src="{{ url_for('static', filename='images/eval/confusion_matrix_normalized.svg') }}" alt="Normalised confusion matrix on the test set" loading="lazy"></div></div></div>{% endif %}
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-diagram-3 me-2"></i>Fusion selection experiment</span></div><div class="card-body">
+    {% if fusion %}<div class="fe-chart sm"><canvas id="fusionChart" role="img" aria-label="AP50 for each fusion method"></canvas></div>
+    <div class="small text-secondary mt-2">Validation split, {{ fusion.images }} images; second detector: <strong>{{ fusion.second_detector|replace('_', ' ') }}</strong>. Selected: {{ fusion.selected_method|upper }}. {{ fusion.caveat or '' }}</div>
+    {% else %}{{ empty('Not run yet (python -m training.fusion_experiment).', 'diagram-3') }}{% endif %}
+  </div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-cpu me-2"></i>Model B · Custom YOLO</span>{% if y.trained %}<span class="badge text-bg-success">weights verified (SHA-256)</span>{% else %}<span class="badge text-bg-danger">not available</span>{% endif %}</div><div class="card-body small">
+    {% if md %}<table class="table table-sm fe-kv mb-0">
+      <tr><th>Architecture</th><td>{{ md.architecture }}</td></tr><tr><th>Initialisation</th><td>{{ md.initialisation }}</td></tr>
+      <tr><th>Version</th><td>{{ md.model_version }}</td></tr><tr><th>Training date</th><td>{{ md.training_date }}</td></tr>
+      <tr><th>Image size</th><td>{{ md.image_size }} px</td></tr><tr><th>Epochs</th><td>{{ md.epochs_completed }} of {{ md.epochs_planned }} planned (best {{ md.best_epoch }})</td></tr>
+      <tr><th>Hardware</th><td>{{ md.hardware }}</td></tr><tr><th>Dataset version</th><td>{{ md.dataset_version }}</td></tr>
+      <tr><th>Confidence threshold</th><td>{{ y.conf_threshold }} (validation-calibrated)</td></tr>
+      <tr><th>Weights SHA-256</th><td class="font-monospace text-break">{{ md.weights_sha256 }}</td></tr>
+      <tr><th>Classes</th><td>{{ md.class_mapping.values()|join(', ') }}</td></tr>
+    </table>{% else %}{{ empty('No model metadata. Train with python -m training.train.') }}{% endif %}
+  </div></div></div>
+  <div class="col-xl-6"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-cloud me-2"></i>Model A · Roboflow and other detectors</span></div><div class="card-body small">
+    <p>Roboflow: <span class="badge text-bg-{{ 'success' if models.roboflow.configured else 'secondary' }}">{{ 'configured' if models.roboflow.configured else 'not configured' }}</span> · {{ models.roboflow.model_version }} · {{ models.roboflow.api_url }}</p>
+    <p class="text-secondary">Roboflow accuracy cannot be measured without its predictions on the FabricEye test set.</p>
+    {% set an = models.anomaly %}<p class="mb-2"><strong>Texture anomaly detector:</strong> {% if an %}{{ an.model }}, trained on {{ an.train_normal_tiles }} normal tiles; test AUROC <strong>{{ an.test_auroc }}</strong> on {{ an.test_tiles }} tiles (TPR {{ an.test_tpr_at_threshold }} / FPR {{ an.test_fpr_at_threshold }} at threshold).{% else %}not trained.{% endif %}</p>
+    {% if runtime %}<table class="table table-sm mb-0"><thead><tr><th>Model</th><th class="text-end">Runs</th><th class="text-end">Successful</th><th class="text-end">Avg latency</th></tr></thead><tbody>{% for r in runtime %}<tr><td>{{ r.model_source }}</td><td class="text-end">{{ r.runs }}</td><td class="text-end">{{ r.ok }}</td><td class="text-end">{{ r.avg_latency_ms or '–' }} ms</td></tr>{% endfor %}</tbody></table>{% endif %}
+  </div></div></div>
+</div>
+{% if ev %}<div class="card fe-reveal mb-3"><div class="card-header"><span><i class="bi bi-lightbulb me-2"></i>Findings</span></div><div class="card-body small"><ul class="mb-0">{% for f in ev.findings %}<li>{{ f }}</li>{% endfor %}</ul></div></div>{% endif %}
+{% if split %}<div class="card fe-reveal"><div class="card-header"><span><i class="bi bi-database me-2"></i>Training data split</span></div><div class="card-body small">Images: train {{ split.images.train }}, val {{ split.images.val }}, test {{ split.images.test }} · leakage-safe groups {{ split.groups.train }}/{{ split.groups.val }}/{{ split.groups.test }} · leaking groups <strong>{{ split.leaking_groups }}</strong></div></div>{% endif %}
+<script type="application/json" id="chart-data">{{ {'evaluation': ev, 'training': training, 'fusion': fusion}|tojson }}</script>
+{% endblock %}

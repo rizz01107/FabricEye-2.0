@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import decision_badge, empty %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 fe-reveal">
+  <div><h1 class="h3 mb-1">Inspection history</h1><p class="text-secondary mb-0">{{ total }} completed inspection{{ '' if total == 1 else 's' }} match the filters</p></div>
+  <div class="btn-group" role="group" aria-label="View mode">
+    <button type="button" class="btn btn-ghost btn-sm active" data-view-mode="table" aria-pressed="true"><i class="bi bi-table me-1"></i>Table</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-view-mode="cards" aria-pressed="false"><i class="bi bi-grid-3x2-gap me-1"></i>Cards</button>
+  </div>
+</div>
+<form class="card mb-3 fe-reveal" method="get" role="search" aria-label="Filter inspections"><div class="card-body row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label small" for="q">Search (server)</label><div class="input-group"><span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span><input class="form-control" id="q" name="q" value="{{ f.q }}" placeholder="Lot, roll, code, inspector" maxlength="64"></div></div>
+  <div class="col-6 col-md-2"><label class="form-label small" for="decision">Decision</label><select class="form-select" id="decision" name="decision" data-autosubmit><option value="">All</option>{% for d in ['PASS','REJECT','REVIEW'] %}<option {{ 'selected' if f.decision == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-2"><label class="form-label small" for="fabric_type">Fabric</label><select class="form-select" id="fabric_type" name="fabric_type" data-autosubmit><option value="">All</option>{% for k, v in fabric_types.items() %}<option value="{{ k }}" {{ 'selected' if f.fabric_type == k }}>{{ v }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-2"><label class="form-label small" for="date_from">From</label><input type="date" class="form-control" id="date_from" name="date_from" value="{{ f.date_from }}"></div>
+  <div class="col-6 col-md-2"><label class="form-label small" for="date_to">To</label><input type="date" class="form-control" id="date_to" name="date_to" value="{{ f.date_to }}"></div>
+  <div class="col-md-1 d-grid"><button class="btn btn-primary" type="submit" aria-label="Apply filters"><i class="bi bi-funnel"></i></button></div>
+  {% if f.q or f.decision or f.fabric_type or f.date_from or f.date_to %}<div class="col-12"><a class="small" href="{{ url_for('history') }}"><i class="bi bi-x-circle me-1"></i>Clear filters</a></div>{% endif %}
+</div></form>
+{% if rows %}
+<div class="d-flex align-items-center gap-2 mb-2"><input class="form-control form-control-sm w-auto" id="liveSearch" type="search" placeholder="Quick filter this page…" aria-label="Quick filter this page"><span class="small text-secondary" id="liveCount" aria-live="polite"></span></div>
+<div class="card fe-reveal" id="historyTable"><div class="card-body p-0"><div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Inspection</th><th>Date</th><th>Lot</th><th>Roll</th><th>Fabric</th><th>Inspector</th><th class="text-end">Defects</th><th class="text-end">QI</th><th class="text-end">Confidence</th><th>Decision</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>{% for r in rows %}<tr data-search="{{ (r.inspection_code ~ ' ' ~ r.lot_number ~ ' ' ~ r.roll_number ~ ' ' ~ r.inspector_name ~ ' ' ~ r.decision ~ ' ' ~ r.fabric_type)|lower }}">
+      <td><a class="fw-semibold" href="{{ url_for('results', inspection_id=r.id) }}">{{ r.inspection_code }}</a></td><td>{{ r.inspection_date }}</td><td>{{ r.lot_number }}</td><td>{{ r.roll_number }}</td>
+      <td>{{ fabric_types.get(r.fabric_type, r.fabric_type) }}</td><td>{{ r.inspector_name }}</td><td class="text-end">{{ r.defects }}</td>
+      <td class="text-end">{{ r.quality_index }}</td><td class="text-end">{{ r.inspection_confidence }}</td><td>{{ decision_badge(r.decision, r.review_resolved) }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-ghost" href="{{ url_for('inspection_view', inspection_id=r.id) }}" aria-label="Compare models for {{ r.inspection_code }}" data-bs-toggle="tooltip" data-bs-title="Compare models"><i class="bi bi-layers"></i></a></td></tr>{% endfor %}</tbody>
+  </table></div></div></div>
+<div class="row g-3 d-none" id="historyCards">
+  {% for r in rows %}<div class="col-sm-6 col-xl-4" data-search="{{ (r.inspection_code ~ ' ' ~ r.lot_number ~ ' ' ~ r.roll_number ~ ' ' ~ r.inspector_name ~ ' ' ~ r.decision ~ ' ' ~ r.fabric_type)|lower }}">
+    <a class="card fe-hover h-100 text-decoration-none" href="{{ url_for('results', inspection_id=r.id) }}"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-start mb-2"><span class="fw-semibold text-body">{{ r.inspection_code }}</span>{{ decision_badge(r.decision, r.review_resolved) }}</div>
+      <div class="small text-secondary mb-3">{{ r.inspection_date }} · {{ r.inspector_name }}</div>
+      <div class="row text-center g-0 small text-body"><div class="col"><div class="small-caps">Lot / Roll</div>{{ r.lot_number }} / {{ r.roll_number }}</div><div class="col"><div class="small-caps">Defects</div>{{ r.defects }}</div><div class="col"><div class="small-caps">QI</div>{{ r.quality_index }}</div></div>
+    </div></a></div>{% endfor %}
+</div>
+{% else %}<div class="card"><div class="card-body">{{ empty('No inspections match these filters.', 'search') }}</div></div>{% endif %}
+{% if pages > 1 %}<nav class="mt-3" aria-label="History pages"><ul class="pagination pagination-sm mb-0">
+  {% for p in range(1, pages + 1) %}<li class="page-item {{ 'active' if p == page }}"><a class="page-link" href="{{ url_for('history', page=p, **f) }}" {{ 'aria-current=page' if p == page }}>{{ p }}</a></li>{% endfor %}
+</ul></nav>{% endif %}
+{% endblock %}

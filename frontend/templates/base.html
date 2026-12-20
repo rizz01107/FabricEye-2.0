@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>{% block title %}FabricEye 2.0{% endblock %} · FabricEye 2.0</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/icons/logo.svg') }}">
+  <link rel="preload" href="{{ url_for('static', filename='assets/fonts/inter-latin-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link btn btn-primary btn-sm" href="#main">Skip to content</a>
+{% if current_user %}
+{% set ep = request.endpoint %}
+<div class="fe-shell">
+  <aside class="fe-sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="fe-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='assets/icons/logo.svg') }}" alt=""><span>FabricEye <small>2.0</small></span></a>
+    <nav>
+      <div class="fe-nav-label">Operations</div>
+      <a class="fe-nav-link {{ 'active' if ep == 'index' }}" href="{{ url_for('index') }}" {{ 'aria-current=page' if ep == 'index' }}><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+      <a class="fe-nav-link {{ 'active' if ep == 'inspection_new' }}" href="{{ url_for('inspection_new') }}" {{ 'aria-current=page' if ep == 'inspection_new' }}><i class="bi bi-camera"></i><span>New inspection</span></a>
+      <a class="fe-nav-link {{ 'active' if ep in ('history', 'results', 'inspection_view') }}" href="{{ url_for('history') }}" {{ 'aria-current=page' if ep == 'history' }}><i class="bi bi-clock-history"></i><span>History</span></a>
+      <div class="fe-nav-label">Insights</div>
+      <a class="fe-nav-link {{ 'active' if ep == 'analytics' }}" href="{{ url_for('analytics') }}" {{ 'aria-current=page' if ep == 'analytics' }}><i class="bi bi-graph-up-arrow"></i><span>Analytics</span></a>
+      <a class="fe-nav-link {{ 'active' if ep == 'model_performance' }}" href="{{ url_for('model_performance') }}" {{ 'aria-current=page' if ep == 'model_performance' }}><i class="bi bi-cpu"></i><span>Model performance</span></a>
+      <div class="fe-nav-label">System</div>
+      <a class="fe-nav-link {{ 'active' if ep == 'settings_page' }}" href="{{ url_for('settings_page') }}" {{ 'aria-current=page' if ep == 'settings_page' }}><i class="bi bi-sliders"></i><span>Settings</span></a>
+    </nav>
+    {% set ms = model_status %}
+    <div class="fe-sidebar-foot">
+      <div class="fw-semibold text-white mb-1">Detection systems</div>
+      <div><span class="fe-dot {{ 'ok' if ms.yolo_trained else 'bad' }}"></span>Custom YOLO {{ 'ready' if ms.yolo_trained else 'unavailable' }}</div>
+      <div><span class="fe-dot {{ 'ok' if ms.roboflow_configured else 'off' }}"></span>Roboflow {{ 'configured' if ms.roboflow_configured else 'not configured' }}</div>
+    </div>
+  </aside>
+  <div class="fe-backdrop" aria-hidden="true"></div>
+  <div class="fe-main">
+    <header class="fe-topbar">
+      <button class="fe-icon-btn" type="button" data-fe-sidebar aria-controls="sidebar" aria-expanded="true" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      <div class="fe-crumb text-truncate">{% block crumb %}{{ self.title() }}{% endblock %}</div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a href="{{ url_for('inspection_new') }}" class="btn btn-primary btn-sm fe-hide-sm"><i class="bi bi-plus-lg me-1"></i>Inspect</a>
+        <button class="fe-icon-btn" id="themeToggle" type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Toggle theme"><i class="bi bi-sun"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-sm d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="fe-avatar">{{ current_user.username[:1]|upper }}</span><span class="fe-hide-sm">{{ current_user.username }}</span><i class="bi bi-chevron-down small"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><span class="dropdown-item-text small text-secondary">{{ current_user.full_name or current_user.username }} · {{ current_user.role }}</span></li>
+            <li><a class="dropdown-item" href="{{ url_for('settings_page') }}"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Log out</button></form></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="fe-content fe-page-enter" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<main id="main" class="fe-page-enter">{% block public %}{% endblock %}</main>
+{% endif %}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastWrap"></div>
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="confirmTitle">Please confirm</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><p class="mb-0"></p></div>
+    <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-confirm-ok>Confirm</button></div>
+  </div></div>
+</div>
+<script type="application/json" id="flash-data">{{ get_flashed_messages(with_categories=true)|tojson }}</script>
+<noscript><div class="container py-2">{% for c, m in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ c }}">{{ m }}</div>{% endfor %}</div></noscript>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inspection.js') }}"></script>
+</body>
+</html>

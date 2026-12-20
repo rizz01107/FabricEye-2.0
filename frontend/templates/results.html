@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_macros.html" import decision_badge, sev_badge, status_badge, empty, viewer %}
+{% block title %}Results {{ insp.inspection_code }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 fe-reveal fe-raise">
+  <div><h1 class="h3 mb-1">Results · {{ insp.inspection_code }}</h1>
+    <span class="text-secondary small">Lot {{ insp.lot_number }} · Roll {{ insp.roll_number }} · {{ fabric_types.get(insp.fabric_type, insp.fabric_type) }}{% if insp.fabric_color %} · {{ insp.fabric_color }}{% endif %} · {{ insp.inspection_date }} · {{ insp.inspector_name }}</span></div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('inspection_view', inspection_id=insp.id) }}" class="btn btn-ghost"><i class="bi bi-layers me-1"></i>Compare models</a>
+    {% if insp.status == 'completed' %}
+    <div class="dropdown">
+      <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-file-earmark-pdf me-1"></i>PDF report</button>
+      <div class="dropdown-menu dropdown-menu-end p-2 fe-menu-wide">
+        <form method="post" action="{{ url_for('generate_report', inspection_id=insp.id) }}" data-loading="Generating report…">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="dropdown-item" type="submit"><i class="bi bi-file-earmark-plus me-2"></i>Generate and download new report</button>
+        </form>
+        {% if insp.reports %}<div class="dropdown-divider"></div><div class="small-caps px-2 pb-1">Previous reports</div>
+        {% for r in insp.reports[:5] %}<a class="dropdown-item small" href="{{ url_for('download_report', report_id=r.id) }}"><i class="bi bi-download me-2"></i>{{ r.generated_at }}</a>{% endfor %}{% endif %}
+      </div>
+    </div>{% endif %}
+  </div>
+</div>
+{% if insp.status != 'completed' %}
+  <div class="alert alert-danger">Inspection {{ insp.status }}. {{ insp.error or '' }}</div>
+{% else %}
+{% set qf = a.quality_full or {} %}
+{% set dec = insp.decision|lower %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="fe-verdict {{ dec }} h-100 fe-reveal">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <div><div class="small-caps">Final quality decision</div><div class="fe-verdict-word mt-1">{{ insp.decision }}</div>
+        {% if insp.review_resolved %}<span class="badge text-bg-secondary mt-2">reviewed by a person</span>{% endif %}</div>
+      <div class="fe-gauge" data-v="{{ q.quality_index }}" role="img" aria-label="Quality Index {{ q.quality_index }} of 100"><div>{{ '%.0f'|format(q.quality_index) }}</div></div>
+    </div>
+    <ul class="mt-3 mb-0 ps-3 small">{% for e in q.explanation %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div></div>
+  <div class="col-lg-7"><div class="row g-3">
+    {% for label, val, sub, icon, tip in [
+        ('Quality Index', '%.1f'|format(q.quality_index), 'pass ≥ ' ~ qf.thresholds.pass_qi ~ ' · reject < ' ~ qf.thresholds.reject_qi, 'speedometer2', 'Derived from severity penalty points'),
+        ('Defects', qf.defect_count, (qf.defects_per_megapixel ~ ' per megapixel'), 'bullseye', 'Fused detections'),
+        ('Model agreement', q.model_agreement_score if q.model_agreement_score is not none else 'n/a', 'both models ran' if q.model_agreement_score is not none else 'one model unavailable', 'intersect', 'Matched same-class detections / all distinct detections'),
+        ('Inspection confidence', q.inspection_confidence, 'density score ' ~ q.defect_density_score, 'shield-check', 'Availability, detection confidence, agreement, image quality')] %}
+    <div class="col-6"><div class="card fe-stat h-100 fe-reveal" data-bs-toggle="tooltip" data-bs-title="{{ tip }}"><div class="fe-stat-icon"><i class="bi bi-{{ icon }}"></i></div><div class="fe-stat-label">{{ label }}</div><div class="fe-stat-value">{{ val }}</div><div class="fe-stat-sub">{{ sub }}</div></div></div>
+    {% endfor %}
+    <div class="col-12"><div class="card fe-reveal"><div class="card-body py-2 small d-flex flex-wrap gap-3 align-items-center">
+      <span><strong>Roboflow</strong> {{ status_badge(insp.roboflow_status) }}</span><span><strong>Custom YOLO</strong> {{ status_badge(insp.yolo_status) }}</span>
+      {% if a.model_errors and a.model_errors.roboflow %}<span class="text-secondary text-truncate">{{ a.model_errors.roboflow }}</span>{% endif %}
+      {% if a.image_info and a.image_info.quality_warnings %}<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> {{ a.image_info.quality_warnings|join(' ') }}</span>{% endif %}
+    </div></div></div>
+  </div></div>
+</div>
+{% if insp.decision == 'REVIEW' and not insp.review_resolved %}
+<div class="card border-warning mb-3 fe-reveal"><div class="card-body">
+  <form method="post" action="{{ url_for('resolve_review', inspection_id=insp.id) }}" class="row g-2 align-items-end" data-confirm="The outcome is recorded with your username. The automatic REVIEW decision stays in the audit record." data-confirm-title="Record manual review?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-3"><label class="form-label small" for="outcome">Manual review outcome</label><select class="form-select" name="outcome" id="outcome" required><option value="PASS">Accept (PASS)</option><option value="REJECT">Reject</option></select></div>
+    <div class="col-md-7"><label class="form-label small" for="review_note">Review note</label><input class="form-control" name="review_note" id="review_note" maxlength="500"></div>
+    <div class="col-md-2"><button class="btn btn-warning w-100" type="submit"><i class="bi bi-person-check me-1"></i>Record review</button></div>
+  </form>
+</div></div>
+{% endif %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-eye me-2"></i>Detection viewer</span><span class="small text-secondary">saved model predictions only</span></div><div class="card-body">
+    {{ viewer('resViewer', 'viewer-data', 'fused') }}
+  </div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-pie-chart me-2"></i>Severity distribution</span></div><div class="card-body">
+    {% if qf.defect_count %}<div class="fe-chart sm"><canvas id="sevChart" role="img" aria-label="Severity distribution"></canvas></div>{% else %}{{ empty('No defects detected. A no-detection result is not proof that the fabric is defect-free.', 'check2-circle') }}{% endif %}
+    <hr><div class="small-caps mb-2">Defect locations (4×4 grid)</div>
+    <table class="table table-bordered table-sm text-center w-auto mx-auto"><caption class="visually-hidden">Defect counts per image region</caption>{% for row in a.spatial.density_grid %}<tr>{% for v in row %}<td class="{{ 'table-warning fw-semibold' if v > 0 }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
+    <div class="small text-secondary">Concentration {{ a.spatial.concentration_index }} · clusters {{ a.spatial.clusters|length }}</div>
+  </div></div></div>
+</div>
+<div class="card mb-3 fe-reveal"><div class="card-header"><span><i class="bi bi-bullseye me-2"></i>Defects</span></div><div class="card-body p-0">
+  {% set fused = insp.detections|selectattr('kind', 'equalto', 'fused')|list %}
+  {% if fused %}<div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr><th>#</th><th>Type</th><th class="text-end">Confidence</th><th>Agreement</th><th>Box W×H</th><th class="text-end">Area</th><th>Region</th><th>Severity</th></tr></thead>
+    <tbody>{% for d in fused %}<tr><td>{{ loop.index }}</td><td class="fw-semibold">{{ d.class_name }}</td><td class="text-end">{{ '%.2f'|format(d.confidence) }}</td><td>{{ (d.match_status or '')|replace('_', ' ') }}</td>
+      <td>{% if d.width_mm %}{{ d.width_mm }}×{{ d.height_mm }} mm{% else %}{{ d.width_px|round|int }}×{{ d.height_px|round|int }} px{% endif %}</td>
+      <td class="text-end">{{ '%.2f'|format(d.bbox_area_fraction * 100) }}%</td><td>{{ d.region }}</td><td>{{ sev_badge(d.severity) }}</td></tr>{% endfor %}</tbody></table></div>
+    <div class="small text-secondary p-3">Sizes are bounding-box approximations of defect extent (no segmentation).{% if not insp.px_per_mm %} No scale calibration: sizes are in pixels.{% endif %} Confidence is model certainty, not severity.</div>
+  {% else %}{{ empty('No defects detected. A no-detection result is not proof that the fabric is defect-free.', 'check2-circle') }}{% endif %}
+</div></div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-cpu me-2"></i>Detailed AI analysis</span></div><div class="card-body small">
+    <div class="accordion" id="analysisAcc">
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc-sev" aria-expanded="true">Severity explanations</button></h2>
+        <div id="acc-sev" class="accordion-collapse collapse show" data-bs-parent="#analysisAcc"><div class="accordion-body">
+          {% for it in a.severity['items'] %}<div class="mb-2"><strong>#{{ it.index + 1 }} {{ it.class_name }}</strong> {{ sev_badge(it.severity) }} score {{ it.severity_score }}{% if it.provisional %} <span class="badge text-bg-secondary">provisional</span>{% endif %}<ul class="mb-0 ps-3">{% for e in it.explanation %}<li>{{ e }}</li>{% endfor %}</ul></div>{% else %}No defects.{% endfor %}
+          <div class="text-secondary">Basis: {{ a.severity.basis }}</div>
+        </div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-tx" aria-expanded="false">Texture analysis (LBP · GLCM · Gabor · edges)</button></h2>
+        <div id="acc-tx" class="accordion-collapse collapse" data-bs-parent="#analysisAcc"><div class="accordion-body">
+          <table class="table table-sm fe-kv">{% for k, v in a.texture.global.items() %}<tr><th>{{ k|replace('_', ' ') }}</th><td>{{ v }}</td></tr>{% endfor %}
+            <tr><th>LBP uniformity</th><td>{{ a.texture.lbp_uniformity }}</td></tr><tr><th>Dominant orientation</th><td>{{ a.texture.dominant_orientation_deg }}°</td></tr></table>
+          {% for r in a.texture.defect_regions %}<div>#{{ r.index + 1 }}: {% if r.skipped %}{{ r.skipped }}{% else %}intensity contrast {{ r.intensity_contrast }}, texture deviation {{ r.texture_deviation }}{% endif %}</div>{% endfor %}
+        </div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-an" aria-expanded="false">Texture anomaly detector</button></h2>
+        <div id="acc-an" class="accordion-collapse collapse" data-bs-parent="#analysisAcc"><div class="accordion-body">
+          {% if a.anomaly.status == 'ok' %}{{ a.anomaly.anomalous_tiles }} of {{ a.anomaly.tiles }} tiles above threshold ({{ (a.anomaly.anomalous_fraction * 100)|round(1) }}%). Max score {{ a.anomaly.max_score }} (threshold {{ a.anomaly.threshold }}). Test AUROC of this detector: {{ a.anomaly.test_auroc }}.<div class="text-secondary">{{ a.anomaly.note }}</div>{% else %}{{ a.anomaly.status }}: {{ a.anomaly.reason }}{% endif %}
+        </div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-conf" aria-expanded="false">Inspection confidence and timings</button></h2>
+        <div id="acc-conf" class="accordion-collapse collapse" data-bs-parent="#analysisAcc"><div class="accordion-body">
+          <table class="table table-sm">{% for k, v in a.inspection_confidence.factors.items() %}<tr><th>{{ k|replace('_', ' ') }}</th><td>{{ v }}</td><td class="text-secondary">weight {{ a.inspection_confidence.weights[k] }}</td></tr>{% endfor %}</table>
+          <table class="table table-sm">{% for k, v in a.timings.items() %}<tr><th>{{ k|replace('_', ' ') }}</th><td>{{ v if v is not none else '–' }}</td></tr>{% endfor %}</table>
+        </div></div></div>
+    </div>
+  </div></div></div>
+  <div class="col-lg-5"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-tools me-2"></i>Recommended corrective actions</span></div><div class="card-body">
+    <ul class="mb-3">{% for r in q.recommendations %}<li class="mb-1">{{ r }}</li>{% else %}<li>No action required under the configured criteria.</li>{% endfor %}</ul>
+    <div class="small text-secondary border-top pt-2"><strong>Decision thresholds ({{ qf.profile_label }}):</strong> PASS at QI ≥ {{ qf.thresholds.pass_qi }}, REJECT below {{ qf.thresholds.reject_qi }}; max defect area {{ (qf.thresholds.max_defect_area_fraction * 100)|round(1) }}% of image; REVIEW if model agreement &lt; {{ qf.thresholds.agreement_min }}, class conflicts &gt; {{ qf.thresholds.class_conflicts_max }}, or inspection confidence &lt; {{ qf.thresholds.inspection_confidence_min }}.<br>{{ qf.calibration_note }}</div>
+    {% if insp.notes %}<div class="small mt-2"><strong>Notes:</strong> <span class="fe-pre">{{ insp.notes }}</span></div>{% endif %}
+  </div></div></div>
+</div>
+<script type="application/json" id="viewer-data">{{ vdata|tojson }}</script>
+<script type="application/json" id="chart-data">{{ {'result_severity': q.severity_distribution}|tojson }}</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,277 @@
+{
+  "results": [
+    {
+      "scenario": "workflow",
+      "step": 1,
+      "description": "Open the application",
+      "expected": "login page 200",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 2,
+      "description": "Log in",
+      "expected": "302 to dashboard",
+      "actual": 302,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 3,
+      "description": "Create a new inspection (open form)",
+      "expected": "form 200",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 4,
+      "description": "Enter lot and roll information",
+      "expected": "fields accepted",
+      "actual": "E2E-LOT-1 / R-001 (validated server-side in step 5)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 5,
+      "description": "Upload a real fabric image",
+      "expected": "302 to results",
+      "actual": "302 in 1.6s",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 6,
+      "description": "Validate and preprocess",
+      "expected": "image decoded, metadata stored",
+      "actual": "640x640",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 7,
+      "description": "Execute Roboflow inference",
+      "expected": "status ok via HTTP",
+      "actual": "ok",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 8,
+      "description": "Execute custom YOLO inference",
+      "expected": "status ok",
+      "actual": "ok",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 9,
+      "description": "Compare predictions",
+      "expected": "comparison stored",
+      "actual": {
+        "agreement_score": 1.0,
+        "centroid_shift": 0.0008,
+        "class_conflicts": [],
+        "iou_threshold": 0.5,
+        "matched": 1,
+        "matched_same_class": 1,
+        "mean_confidence_delta": 0.0236,
+        "mean_iou_matched": 0.9906,
+        "roboflow_count": 1,
+        "roboflow_only": 0,
+        "yolo_count": 1,
+        "yolo_only": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 10,
+      "description": "Fuse predictions",
+      "expected": "fused detections stored with provenance",
+      "actual": "1 fused",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 11,
+      "description": "Calculate defect measurements",
+      "expected": "measurement per fused box",
+      "actual": {
+        "count": 1,
+        "largest_bbox_area_fraction": 0.017088,
+        "mean_nearest_defect_norm": null,
+        "px_per_mm": null,
+        "total_bbox_area_fraction": 0.017088,
+        "units": "pixels / image fraction (no scale calibration)"
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 12,
+      "description": "Generate heatmaps",
+      "expected": "heatmap image served",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 13,
+      "description": "Calculate defect severity",
+      "expected": "severity for every fused box",
+      "actual": {
+        "critical": 0,
+        "major": 0,
+        "minor": 1,
+        "moderate": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 14,
+      "description": "Generate quality assessment",
+      "expected": "decision with explanation",
+      "actual": "PASS QI=94.0",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 15,
+      "description": "Display inspection results",
+      "expected": "results page 200",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 16,
+      "description": "Save inspection to the database",
+      "expected": "completed record",
+      "actual": "completed",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 17,
+      "description": "Open inspection history",
+      "expected": "inspection listed",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 18,
+      "description": "Generate PDF report",
+      "expected": "application/pdf",
+      "actual": "354111 bytes in 0.04s",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 19,
+      "description": "Download and verify the PDF",
+      "expected": "opens; contains code, decision, lot, QI",
+      "actual": "2 pages",
+      "status": "PASS"
+    },
+    {
+      "scenario": "workflow",
+      "step": 20,
+      "description": "Restart and verify stored data",
+      "expected": "same record after restart",
+      "actual": "FE-20261220-8D8CD5",
+      "status": "PASS"
+    },
+    {
+      "scenario": "defect image",
+      "step": "S1",
+      "description": "Image containing defects",
+      "expected": "completed, defects found",
+      "actual": "1 fused, PASS",
+      "status": "PASS"
+    },
+    {
+      "scenario": "no-defect image",
+      "step": "S2",
+      "description": "Image with no ground-truth defects",
+      "expected": "completed; no-detection caveat shown if no detections",
+      "actual": "0 detections, PASS",
+      "status": "PASS"
+    },
+    {
+      "scenario": "invalid image",
+      "step": "S3",
+      "description": "Invalid (truncated) image",
+      "expected": "400 with validation message",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "scenario": "multi-defect image",
+      "step": "S4",
+      "description": "Image with multiple defect types (ground truth)",
+      "expected": "completed; detected classes listed",
+      "actual": "detected classes ['thread_defect']",
+      "status": "PASS"
+    },
+    {
+      "scenario": "model disagreement",
+      "step": "S5",
+      "description": "Models disagree (stand-in returns other classes)",
+      "expected": "REVIEW, disagreement recorded, individual predictions kept",
+      "actual": "REVIEW; ['Model agreement 0.00 below 0.5', '1 overlapping detection(s) with conflicting classes']",
+      "status": "PASS"
+    },
+    {
+      "scenario": "one model unavailable",
+      "step": "S6",
+      "description": "Roboflow unavailable (connection refused)",
+      "expected": "completes with YOLO, REVIEW, failure reported",
+      "actual": "rf=unavailable yolo=ok REVIEW",
+      "status": "PASS"
+    },
+    {
+      "scenario": "concurrency",
+      "step": "S7",
+      "description": "4 concurrent inspections",
+      "expected": "all 302",
+      "actual": [
+        [
+          302,
+          0.9912223815917969
+        ],
+        [
+          302,
+          0.9026234149932861
+        ],
+        [
+          302,
+          1.0271966457366943
+        ],
+        [
+          302,
+          0.5024347305297852
+        ]
+      ],
+      "status": "PASS"
+    }
+  ],
+  "performance": {
+    "startup_s": 1.69,
+    "inspection_request_s": 1.61,
+    "pdf_generation_s": 0.04,
+    "concurrent_4_total_s": 1.22,
+    "concurrent_4_each_s": [
+      0.99,
+      0.9,
+      1.03,
+      0.5
+    ]
+  },
+  "hardware": "2 CPU cores, 7 GB RAM, no GPU",
+  "server": "gunicorn 1 worker x 4 threads",
+  "roboflow_note": "Roboflow calls went over real HTTP to a local stand-in server implementing the Roboflow API contract, because detect.roboflow.com is blocked by this environment's network policy. Live Roboflow inference is untested."
+}

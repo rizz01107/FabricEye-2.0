@@ -1,0 +1,25 @@
+{
+  "conf_threshold": 0.149,
+  "val_mean_f1_at_threshold": 0.4566,
+  "method": "argmax of class-mean F1 curve on validation split",
+  "split": "val",
+  "val_mAP50": 0.4326,
+  "val_mAP50_95": 0.2082,
+  "agnostic_nms": true,
+  "agnostic_nms_evidence": {
+    "split": "val",
+    "class_aware": {
+      "mAP50": 0.4326,
+      "mAP50-95": 0.2082,
+      "P": 0.4638,
+      "R": 0.4471
+    },
+    "agnostic": {
+      "mAP50": 0.4166,
+      "mAP50-95": 0.2015,
+      "P": 0.5419,
+      "R": 0.4408
+    },
+    "reason": "Class-agnostic NMS stops one physical defect being reported twice under different classes (which inflates defect counts in quality decisions); +0.078 precision for -0.006 recall on validation."
+  }
+}

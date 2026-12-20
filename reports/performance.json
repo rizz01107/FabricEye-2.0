@@ -1,0 +1,125 @@
+{
+  "hardware": {
+    "cpu_count": 2,
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "gpu": "none"
+  },
+  "model_load_ms": 1191,
+  "by_size": {
+    "640x640": {
+      "upload_bytes": 156264,
+      "preprocessing": {
+        "mean_ms": 7.1,
+        "p50_ms": 5.3,
+        "max_ms": 13.9,
+        "n": 5
+      },
+      "yolo_inference": {
+        "mean_ms": 47.7,
+        "p50_ms": 37.0,
+        "max_ms": 90.0,
+        "n": 5
+      },
+      "full_pipeline_incl_analytics": {
+        "mean_ms": 285.0,
+        "p50_ms": 280.8,
+        "max_ms": 301.7,
+        "n": 3
+      },
+      "stage_timings_last_run": {
+        "inference_parallel_ms": 42.1,
+        "roboflow_ms": null,
+        "yolo_ms": 41.39840600055322,
+        "fusion_ms": 0.02,
+        "analytics_ms": 228.6
+      }
+    },
+    "1280x960": {
+      "upload_bytes": 328913,
+      "preprocessing": {
+        "mean_ms": 17.1,
+        "p50_ms": 15.6,
+        "max_ms": 23.0,
+        "n": 5
+      },
+      "yolo_inference": {
+        "mean_ms": 31.8,
+        "p50_ms": 29.9,
+        "max_ms": 39.3,
+        "n": 5
+      },
+      "full_pipeline_incl_analytics": {
+        "mean_ms": 236.5,
+        "p50_ms": 237.4,
+        "max_ms": 237.6,
+        "n": 3
+      },
+      "stage_timings_last_run": {
+        "inference_parallel_ms": 36.4,
+        "roboflow_ms": null,
+        "yolo_ms": 35.67334000035771,
+        "fusion_ms": 0.03,
+        "analytics_ms": 196.0
+      }
+    },
+    "2560x1920": {
+      "upload_bytes": 923455,
+      "preprocessing": {
+        "mean_ms": 77.0,
+        "p50_ms": 74.0,
+        "max_ms": 90.3,
+        "n": 5
+      },
+      "yolo_inference": {
+        "mean_ms": 33.0,
+        "p50_ms": 32.5,
+        "max_ms": 35.7,
+        "n": 5
+      },
+      "full_pipeline_incl_analytics": {
+        "mean_ms": 288.2,
+        "p50_ms": 287.3,
+        "max_ms": 294.7,
+        "n": 3
+      },
+      "stage_timings_last_run": {
+        "inference_parallel_ms": 36.9,
+        "roboflow_ms": null,
+        "yolo_ms": 35.970093999821984,
+        "fusion_ms": 0.03,
+        "analytics_ms": 224.0
+      }
+    },
+    "4000x3000": {
+      "upload_bytes": 1677815,
+      "preprocessing": {
+        "mean_ms": 232.7,
+        "p50_ms": 232.7,
+        "max_ms": 239.1,
+        "n": 5
+      },
+      "yolo_inference": {
+        "mean_ms": 41.4,
+        "p50_ms": 40.1,
+        "max_ms": 47.4,
+        "n": 5
+      },
+      "full_pipeline_incl_analytics": {
+        "mean_ms": 344.7,
+        "p50_ms": 340.2,
+        "max_ms": 360.6,
+        "n": 3
+      },
+      "stage_timings_last_run": {
+        "inference_parallel_ms": 35.7,
+        "roboflow_ms": null,
+        "yolo_ms": 34.87700400000904,
+        "fusion_ms": 0.03,
+        "analytics_ms": 261.1
+      }
+    }
+  },
+  "roboflow_latency": "not measured: Roboflow API unreachable from this environment",
+  "peak_rss_mb": 1256.2
+}

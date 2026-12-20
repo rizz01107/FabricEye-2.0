@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+  <title id="t">Dual-model computer vision pipeline</title>
+  <desc id="d">Original illustration: a fabric image flows into two detectors whose outputs are fused into a quality decision.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <pattern id="f" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1e3a66"/><path d="M0 2h8M0 6h8" stroke="#2c5594" stroke-width="1.6"/></pattern>
+  </defs>
+  <!-- image -->
+  <rect x="20" y="95" width="120" height="110" rx="10" fill="url(#f)" stroke="#334155"/>
+  <text x="80" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#94a3b8">Fabric image</text>
+  <!-- connectors -->
+  <g fill="none" stroke="url(#g)" stroke-width="2.5" stroke-dasharray="6 6">
+    <path d="M140 150 C190 150 190 80 240 80"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M140 150 C190 150 190 220 240 220"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M380 80 C430 80 430 150 480 150"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M380 220 C430 220 430 150 480 150"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M590 150 L620 150"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path>
+  </g>
+  <!-- detectors -->
+  <g font-family="Inter, sans-serif" text-anchor="middle">
+    <rect x="240" y="50" width="140" height="60" rx="12" fill="#0f172a" stroke="#3b82f6"/>
+    <text x="310" y="76" font-size="13" fill="#e2e8f0" font-weight="600">Model A</text>
+    <text x="310" y="95" font-size="11" fill="#94a3b8">Roboflow hosted</text>
+    <rect x="240" y="190" width="140" height="60" rx="12" fill="#0f172a" stroke="#22d3ee"/>
+    <text x="310" y="216" font-size="13" fill="#e2e8f0" font-weight="600">Model B</text>
+    <text x="310" y="235" font-size="11" fill="#94a3b8">Custom YOLO11n</text>
+    <rect x="480" y="115" width="110" height="70" rx="12" fill="#0f172a" stroke="url(#g)" stroke-width="2"/>
+    <text x="535" y="145" font-size="13" fill="#e2e8f0" font-weight="600">Fusion</text>
+    <text x="535" y="164" font-size="11" fill="#94a3b8">IoU match · WBF</text>
+    <rect x="620" y="122" width="84" height="56" rx="28" fill="#0b2b22" stroke="#22c55e"/>
+    <text x="662" y="148" font-size="12" fill="#86efac" font-weight="700">PASS</text>
+    <text x="662" y="164" font-size="10" fill="#86efac">REJECT · REVIEW</text>
+  </g>
+  <!-- neurons -->
+  <g fill="#22d3ee">
+    <circle cx="262" cy="80" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="262" cy="220" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin=".4s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="360" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Illustration</text>
+</svg>

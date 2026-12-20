@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block public %}
+<div class="fe-login-page">
+  <section class="fe-login-hero" aria-label="About FabricEye">
+    <span class="fe-orb a"></span><span class="fe-orb b"></span>
+    <div class="d-flex align-items-center gap-2">
+      <img src="{{ url_for('static', filename='assets/icons/logo.svg') }}" width="40" height="40" alt="">
+      <span class="fw-bold fs-5">FabricEye <span class="text-grad">2.0</span></span>
+    </div>
+    <div class="my-4">
+      <span class="fe-chip mb-3"><i class="bi bi-stars"></i> Dual-model AI inspection</span>
+      <h1 class="mt-3 mb-3">Find fabric defects<br><span class="text-grad fe-grad-anim">before they ship.</span></h1>
+      <p class="text-white-50 mb-4">Two independent detectors, explainable severity and PASS / REJECT / REVIEW decisions with industrial PDF reports.</p>
+      <div class="fe-feature-list d-grid gap-2 mb-4">
+        <div class="fe-feature"><i class="bi bi-cpu"></i><span>Custom YOLO11n trained on 3,530 open-licence fabric images, plus a Roboflow hosted model</span></div>
+        <div class="fe-feature"><i class="bi bi-intersect"></i><span>IoU matching, weighted box fusion and disagreement handling</span></div>
+        <div class="fe-feature"><i class="bi bi-shield-check"></i><span>Every result is traceable to stored model predictions</span></div>
+      </div>
+      <img class="d-none d-lg-block" src="{{ url_for('static', filename='assets/images/illustrations/ai-vision-pipeline.svg') }}" alt="Illustration of the dual-model inspection pipeline" width="520">
+    </div>
+    <div class="small text-white-50">Background: real twill fabric photograph (CC BY 4.0, see asset inventory).</div>
+  </section>
+  <section class="fe-login-form">
+    <div class="fe-login-card fe-reveal">
+      <h2 class="h3 mb-1">Sign in</h2>
+      <p class="text-secondary mb-4">Accounts are created by an administrator.</p>
+      {% if error %}<div class="alert alert-danger d-flex gap-2 align-items-center" role="alert"><i class="bi bi-exclamation-octagon"></i>{{ error }}</div>{% endif %}
+      <form method="post" novalidate data-loading="Signing in…">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-group"><span class="input-group-text bg-transparent"><i class="bi bi-person"></i></span>
+          <input class="form-control" id="username" name="username" autocomplete="username" required maxlength="64" autofocus></div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group"><span class="input-group-text bg-transparent"><i class="bi bi-lock"></i></span>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required></div>
+        </div>
+        <button class="btn btn-primary w-100 py-2" type="submit">Sign in <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

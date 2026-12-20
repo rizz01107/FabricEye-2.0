@@ -1,0 +1,53 @@
+/* FabricEye 2.0 - restrained motion. All motion is disabled under prefers-reduced-motion. */
+@keyframes fe-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fe-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fe-gradient-pan { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes fe-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes fe-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-80px, -80px, 0); } }
+@keyframes fe-scan { 0% { top: -4%; } 100% { top: 100%; } }
+@keyframes fe-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, .5); } 100% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); } }
+@keyframes fe-spin { to { transform: rotate(360deg); } }
+@keyframes fe-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes fe-draw { from { stroke-dashoffset: var(--len, 2000); } to { stroke-dashoffset: 0; } }
+@keyframes fe-pop { 0% { transform: scale(.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* entrance: elements with .fe-reveal start hidden only once JS marks the page ready */
+.fe-js .fe-reveal { opacity: 0; transform: translateY(14px); }
+.fe-js .fe-reveal.in { animation: fe-fade-up .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: var(--d, 0s); }
+.fe-page-enter { animation: fe-fade .35s ease both; }
+
+/* hero motion */
+.fe-hero::after, .fe-login-hero::after { animation: fe-drift 18s linear infinite; inset: -80px; }
+.fe-hero-art { animation: fe-float 7s ease-in-out infinite; }
+.fe-grad-anim { background-size: 200% 200%; animation: fe-gradient-pan 10s ease infinite; }
+.fe-orb { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .45; z-index: -1; animation: fe-float 9s ease-in-out infinite; pointer-events: none; }
+.fe-orb.a { width: 220px; height: 220px; background: #3b82f6; right: 18%; top: -60px; }
+.fe-orb.b { width: 160px; height: 160px; background: #22d3ee; right: -40px; bottom: -40px; animation-delay: -3s; }
+
+/* scanning line: shown only while a real job is running */
+.fe-scanline { position: absolute; left: 0; right: 0; height: 3px; top: -4%; background: linear-gradient(90deg, transparent, #22d3ee, transparent); box-shadow: 0 0 18px 4px rgba(34, 211, 238, .55); z-index: 3; display: none; }
+.fe-scan-wrap.scanning .fe-scanline { display: block; animation: fe-scan 2.2s linear infinite; }
+.fe-scan-wrap.scanning::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(0deg, rgba(34, 211, 238, .05) 0 2px, transparent 2px 22px); pointer-events: none; }
+.fe-stage.running .fe-stage-ico { animation: fe-pulse-ring 1.2s ease-out infinite; }
+.fe-stage.running .fe-stage-ico i { animation: fe-spin 1s linear infinite; }
+.fe-box-in { stroke-dasharray: var(--len, 2000); animation: fe-draw .7s ease-out both; animation-delay: var(--d, 0s); }
+
+/* loading */
+.fe-skeleton { border-radius: 10px; background: linear-gradient(90deg, rgba(148, 163, 184, .08) 25%, rgba(148, 163, 184, .18) 37%, rgba(148, 163, 184, .08) 63%); background-size: 800px 100%; animation: fe-shimmer 1.4s linear infinite; }
+.fe-loader { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: fe-spin .8s linear infinite; display: inline-block; vertical-align: -3px; }
+.fe-pop { animation: fe-pop .35s ease both; }
+
+/* status indicator pulse */
+.fe-dot.ok { animation: fe-pulse-ring 2.4s ease-out infinite; }
+
+/* tabs underline motion */
+.nav-pills.fe-tabs .nav-link { position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .fe-js .fe-reveal { opacity: 1; transform: none; }
+  .fe-scan-wrap.scanning .fe-scanline { animation: none; top: 50%; opacity: .6; }
+  .fe-hero::after, .fe-login-hero::after, .fe-hero-art, .fe-orb { animation: none !important; }
+}
+
+@media print { .fe-js .fe-reveal { opacity: 1 !important; transform: none !important; animation: none !important; } .fe-sidebar, .fe-topbar, .toast-container { display: none !important; } }

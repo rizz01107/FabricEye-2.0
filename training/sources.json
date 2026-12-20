@@ -1,0 +1,79 @@
+{
+  "_comment": "Dataset acquisition manifest. Only sources with a verifiable open licence are marked include=true. Mirrors are public GitHub repos that hold unmodified Roboflow Universe exports (Roboflow's own export metadata is kept with each copy).",
+  "sources": [
+    {
+      "id": "rf_textile_hammad",
+      "name": "Textile (textile-cjszl-ehmyw)",
+      "original_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+      "mirror_repo": "https://github.com/hammadmehdi72/Fabric-Defect.git",
+      "mirror_commit": "a76aa0b129f9a4b89acd8888e266b8891a42e504",
+      "subdir": "Textile.yolov11",
+      "format": "yolo_seg_or_bbox",
+      "class_names": ["Hole", "Knot", "Line", "Stain"],
+      "license": "CC BY 4.0",
+      "license_evidence": "Roboflow export files README.dataset.txt and data.yaml in the mirror state 'License: CC BY 4.0'. Live Universe page check was not performed (blocked in this session).",
+      "commercial_use": "Permitted with attribution (CC BY 4.0)",
+      "include": true
+    },
+    {
+      "id": "rf_fabric_fvlhp_hammad",
+      "name": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+      "original_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+      "mirror_repo": "https://github.com/hammadmehdi72/Fabric-Defect.git",
+      "mirror_commit": "a76aa0b129f9a4b89acd8888e266b8891a42e504",
+      "subdir": "fabric defect.coco",
+      "format": "coco",
+      "class_names": ["Fabric-defect-detection", "Cassure", "Tache", "defaut", "fil tire ou gros"],
+      "license": "CC BY 4.0",
+      "license_evidence": "Roboflow export README.dataset.txt in the mirror states 'License: CC BY 4.0'. Live page not checked.",
+      "commercial_use": "Permitted with attribution (CC BY 4.0)",
+      "include": true
+    },
+    {
+      "id": "rf_tilda_patterned",
+      "name": "Patterned Fabric TILDA v2",
+      "original_url": "https://universe.roboflow.com/tilda-fabric-defect-detection-and-classification/patterned-fabric-tilda/dataset/2",
+      "mirror_repo": "https://github.com/AyeshaImran-61/TexInspect-AI.git",
+      "mirror_commit": "32e491be616c51102bd4fd438ff004b501c04984",
+      "subdir": "data/raw",
+      "format": "yolo_seg_or_bbox",
+      "class_names": ["Foreign-Body-Defect", "Hole-Defect", "Stain-Defect", "Thread-Defect"],
+      "license": "CC BY 4.0",
+      "license_evidence": "Verified on the live Roboflow Universe page on 2026-12-20 (License: CC BY 4.0, 500 images, split 400/50/50) and in the export data.yaml.",
+      "commercial_use": "Permitted with attribution (CC BY 4.0)",
+      "include": true
+    },
+    {
+      "id": "rf_fabric_lbvbi_zaighum",
+      "name": "fabric-defect-detection-lbvbi v5",
+      "original_url": "https://universe.roboflow.com/zaighum-ua10k/fabric-defect-detection-lbvbi/dataset/5",
+      "mirror_repo": "https://github.com/zaighum470/FYP-Fabrics-Defects-Detection-System.git",
+      "license": "Public Domain",
+      "include": false,
+      "excluded_reason": "Images stored as Git LFS objects; LFS downloads are refused by this session's network proxy (only pointer files were obtained). Labels alone are unusable."
+    },
+    {
+      "id": "rf_fabric_nttpo",
+      "name": "fabric-defect-nttpo v1",
+      "original_url": "https://universe.roboflow.com/-0fwbz/fabric-defect-nttpo/dataset/1",
+      "mirror_repo": "https://github.com/Pavitha1119/fabric-defects-detection-edge.git",
+      "license": "CC BY 4.0",
+      "include": false,
+      "excluded_reason": "Class names are '1', '2', '3', 'defect' with no documented meaning; cannot be mapped to a defect taxonomy without guessing."
+    },
+    {
+      "id": "jaffar_unlicensed",
+      "name": "jaffarsaadiq-dev dataset (hole/stain/tear/thread, 3983 images)",
+      "mirror_repo": "https://github.com/jaffarsaadiq-dev/Fabric-Defect-Detection-System.git",
+      "license": "Unknown (repo README declares MIT for code; image origin undocumented)",
+      "include": false,
+      "excluded_reason": "No verifiable licence or provenance for the images."
+    },
+    {
+      "id": "blocked_hosts",
+      "name": "Kaggle (AITEX, fabric stain), Zenodo (LUSITANOv2), Hugging Face, MVTec AD, Roboflow Universe direct download",
+      "include": false,
+      "excluded_reason": "Hosts refused by this session's network policy (HTTP 403 connect_rejected) on 2026-12-20."
+    }
+  ]
+}

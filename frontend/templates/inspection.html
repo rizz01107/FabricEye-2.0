@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% from "_macros.html" import decision_badge, sev_badge, status_badge, empty, viewer %}
+{% block title %}{{ 'New inspection' if mode == 'form' else 'Inspection ' ~ insp.inspection_code }}{% endblock %}
+{% block content %}
+{% if mode == 'form' %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 fe-reveal">
+  <div><h1 class="h3 mb-1">New inspection</h1><p class="text-secondary mb-0">Both detection models run on the same image; their predictions are compared, fused and assessed.</p></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8">
+    <form method="post" enctype="multipart/form-data" class="card fe-reveal" id="inspectionForm" data-api="{{ url_for('api_start_inspection') }}" novalidate>
+      <div id="formPanel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-body">
+        {% macro field(name, label, type='text', required=False, help=None, attrs='', col='col-md-6', icon=None) %}
+          <div class="{{ col }}">
+            <label class="form-label" for="{{ name }}">{{ label }}{% if required %} <span class="text-danger" aria-hidden="true">*</span>{% endif %}</label>
+            <input type="{{ type }}" class="form-control {{ 'is-invalid' if errors.get(name) }}" id="{{ name }}" name="{{ name }}" value="{{ form.get(name, '') or '' }}" {{ 'required' if required }} {{ attrs|safe }}>
+            {% if errors.get(name) %}<div class="invalid-feedback">{{ errors[name] }}</div>{% elif help %}<div class="form-text">{{ help }}</div>{% endif %}
+          </div>
+        {% endmacro %}
+        <div class="fe-section-title"><i class="bi bi-upc-scan"></i>Lot and roll</div>
+        <div class="row g-3 mb-4">
+          {{ field('lot_number', 'Lot number', required=True, attrs='maxlength=64 autocomplete=off') }}
+          {{ field('roll_number', 'Roll number', required=True, attrs='maxlength=64 autocomplete=off') }}
+          <div class="col-md-6">
+            <label class="form-label" for="fabric_type">Fabric type <span class="text-danger" aria-hidden="true">*</span></label>
+            <select class="form-select {{ 'is-invalid' if errors.get('fabric_type') }}" id="fabric_type" name="fabric_type" required>
+              {% for k, v in fabric_types.items() %}<option value="{{ k }}" {{ 'selected' if form.get('fabric_type') == k }}>{{ v }}</option>{% endfor %}
+            </select>
+            {% if errors.get('fabric_type') %}<div class="invalid-feedback">{{ errors.fabric_type }}</div>{% else %}<div class="form-text">Selects the severity and acceptance profile.</div>{% endif %}
+          </div>
+          {{ field('fabric_composition', 'Fabric composition', help='e.g. 98% cotton, 2% elastane', attrs='maxlength=120') }}
+          {{ field('fabric_color', 'Fabric colour', attrs='maxlength=40') }}
+          {{ field('production_batch', 'Production batch', attrs='maxlength=64') }}
+        </div>
+        <div class="fe-section-title"><i class="bi bi-person-badge"></i>Inspection</div>
+        <div class="row g-3 mb-4">
+          {{ field('inspector_name', 'Inspector name', required=True, attrs='maxlength=80') }}
+          {{ field('inspection_date', 'Inspection date', type='date', required=True) }}
+          {{ field('px_per_mm', 'Scale calibration (px/mm)', type='number', help='Optional. Only with a measured camera scale; enables physical units and 4-point scoring.', attrs='step=any min=0.01 max=1000') }}
+          <div class="col-12">
+            <label class="form-label" for="notes">Inspection notes</label>
+            <textarea class="form-control {{ 'is-invalid' if errors.get('notes') }}" id="notes" name="notes" rows="2" maxlength="2000">{{ form.get('notes', '') or '' }}</textarea>
+            {% if errors.get('notes') %}<div class="invalid-feedback">{{ errors.notes }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="fe-section-title"><i class="bi bi-image"></i>Fabric image</div>
+        <div class="fe-drop {{ 'is-invalid' if errors.get('fabric_image') }}" id="dropZone" tabindex="0" role="button" aria-describedby="dropHelp">
+          <input type="file" id="fabric_image" name="fabric_image" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff" required aria-label="Fabric image file">
+          <div class="fe-drop-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+          <div class="fw-semibold">Drop a fabric image here or click to browse</div>
+          <div class="small text-secondary" id="dropHelp">JPG, PNG, BMP or TIFF · up to 15 MB · content is verified on the server</div>
+          <div class="small mt-2 text-truncate" id="dropName"></div>
+          <img id="dropThumb" class="fe-thumb d-none" alt="Selected image preview">
+        </div>
+        {% if errors.get('fabric_image') %}<div class="invalid-feedback d-block">{{ errors.fabric_image }}</div>{% endif %}
+      </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <a href="{{ url_for('index') }}" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary" id="submitBtn"><i class="bi bi-cpu me-1"></i>Run inspection</button>
+      </div>
+      </div>
+
+      {# ---------- live panel: driven only by /api/jobs/<id> ---------- #}
+      <div id="livePanel" class="d-none">
+        <div class="card-header"><span><i class="bi bi-broadcast me-2"></i>Live inspection</span><span class="small text-secondary" id="liveStatus" aria-live="polite">Starting…</span></div>
+        <div class="card-body"><div class="row g-3">
+          <div class="col-lg-6">
+            <div class="fe-scan-wrap" id="scanWrap"><img id="scanImg" alt="Uploaded fabric image"><svg class="fe-boxes" id="scanBoxes" role="group" aria-label="Fused detections"></svg><div class="fe-scanline" aria-hidden="true"></div></div>
+            <div class="small text-secondary mt-2">The scan line indicates the server is processing; boxes appear only from saved model predictions.</div>
+          </div>
+          <div class="col-lg-6">
+            <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Progress</span><span id="livePct">0 of 7 stages · 0%</span></div>
+            <div class="fe-progress mb-3" role="progressbar" aria-label="Inspection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="liveBar"></div></div>
+            <div id="stageList" aria-live="polite"></div>
+            <button type="button" class="btn btn-ghost btn-sm mt-3 d-none" id="retryBtn"><i class="bi bi-arrow-counterclockwise me-1"></i>Start a new inspection</button>
+          </div>
+        </div>
+        <div id="liveResult" class="d-none mt-3">
+          <div class="fe-verdict mb-3"><div class="d-flex flex-wrap align-items-center gap-4">
+            <div><div class="small-caps">Decision</div><div class="fe-verdict-word" data-r="decision"></div></div>
+            <div><div class="small-caps">Quality Index</div><div class="fs-3 fw-bold" data-r="qi"></div></div>
+            <div><div class="small-caps">Defects (fused)</div><div class="fs-3 fw-bold" data-r="defects"></div></div>
+            <div class="small text-secondary" data-r="models"></div>
+          </div><ul class="small mt-2 mb-0" data-r="explain"></ul></div>
+          <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" data-r="link" href="#"><i class="bi bi-clipboard-data me-1"></i>Open full results</a><a class="btn btn-ghost" data-r="compare" href="#"><i class="bi bi-layers me-1"></i>Compare models</a><a class="btn btn-ghost" href="{{ url_for('inspection_new') }}"><i class="bi bi-plus-lg me-1"></i>Inspect another</a></div>
+        </div></div>
+      </div>
+    </form>
+  </div>
+  <div class="col-xl-4">
+    <div class="card fe-reveal mb-3"><div class="card-header"><span><i class="bi bi-diagram-3 me-2"></i>Detection systems</span></div><div class="card-body small">
+      <div class="d-flex justify-content-between mb-1"><strong>Model A · Roboflow</strong><span class="badge text-bg-{{ 'success' if models.roboflow.configured else 'secondary' }}">{{ 'configured' if models.roboflow.configured else 'not configured' }}</span></div>
+      <div class="text-secondary mb-3">{{ models.roboflow.model_version }}{% if not models.roboflow.configured %} - set ROBOFLOW_API_KEY, ROBOFLOW_MODEL_ID and ROBOFLOW_MODEL_VERSION in .env. Inspections still run on the custom model and are flagged for review.{% endif %}</div>
+      <div class="d-flex justify-content-between mb-1"><strong>Model B · Custom YOLO</strong><span class="badge text-bg-{{ 'success' if models.yolo.trained else 'danger' }}">{{ 'trained' if models.yolo.trained else 'unavailable' }}</span></div>
+      <div class="text-secondary">{{ models.yolo.model_version }} · confidence ≥ {{ models.yolo.conf_threshold }}</div>
+    </div></div>
+    <div class="card fe-reveal"><div class="card-body text-center">
+      <img src="{{ url_for('static', filename='assets/images/illustrations/ai-vision-pipeline.svg') }}" alt="Illustration: image to two detectors to fusion to decision" class="img-fluid">
+      <div class="small text-secondary mt-2">Pipeline: validation → preprocessing → both models in parallel → comparison and fusion → analytics → quality decision.</div>
+    </div></div>
+    <div class="card fe-reveal mt-3"><div class="card-header"><span><i class="bi bi-palette me-2"></i>Trained on fabrics like these</span></div><div class="card-body"><div class="row g-2">
+      {% for f, cap in [('fabric-denim-closeup-teal', 'Denim'), ('fabric-grey-knit-closeup', 'Knit'), ('fabric-striped-weave-tilda', 'Patterned'), ('fabric-cotton-violet', 'Cotton')] %}
+      <div class="col-6"><figure class="fe-gallery-card m-0"><img src="{{ url_for('static', filename='assets/images/fabrics/' ~ f ~ '.webp') }}" alt="{{ cap }} fabric sample from the training data" loading="lazy"><figcaption>{{ cap }}</figcaption></figure></div>
+      {% endfor %}
+    </div><div class="small text-secondary mt-2">Real photographs from the CC BY 4.0 training datasets.</div></div></div>
+  </div>
+</div>
+{% else %}
+{# ---------- model comparison for a saved inspection ---------- #}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 fe-reveal">
+  <div><h1 class="h3 mb-1">Inspection {{ insp.inspection_code }} {{ decision_badge(insp.decision, insp.review_resolved) }}</h1>
+    <span class="text-secondary small">Lot {{ insp.lot_number }} · Roll {{ insp.roll_number }} · {{ fabric_types.get(insp.fabric_type, insp.fabric_type) }} · {{ insp.inspection_date }} · {{ insp.inspector_name }}</span></div>
+  <a href="{{ url_for('results', inspection_id=insp.id) }}" class="btn btn-outline-primary"><i class="bi bi-clipboard-data me-1"></i>Results &amp; decision</a>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8"><div class="card fe-reveal"><div class="card-body">
+    {% if vdata %}{{ viewer('cmpViewer', 'viewer-data', 'fused') }}{% else %}<div class="alert alert-danger mb-0">Inspection {{ insp.status }}.</div>{% endif %}
+  </div></div></div>
+  <div class="col-xl-4">
+    <div class="card fe-reveal"><div class="card-header"><span><i class="bi bi-intersect me-2"></i>Model comparison</span></div><div class="card-body small">
+      {% set c = a.comparison or {} %}
+      <table class="table table-sm fe-kv mb-2"><tbody>
+        <tr><th>Roboflow</th><td>{{ status_badge(insp.roboflow_status) }} {{ c.roboflow_count }} det.</td></tr>
+        <tr><th>Custom YOLO</th><td>{{ status_badge(insp.yolo_status) }} {{ c.yolo_count }} det.</td></tr>
+        <tr><th>Matched (IoU ≥ {{ c.iou_threshold }})</th><td>{{ c.matched }} ({{ c.matched_same_class }} same class)</td></tr>
+        <tr><th>Roboflow only / YOLO only</th><td>{{ c.roboflow_only }} / {{ c.yolo_only }}</td></tr>
+        <tr><th>Mean IoU (matched)</th><td>{{ c.mean_iou_matched if c.mean_iou_matched is not none else '–' }}</td></tr>
+        <tr><th>Mean |Δ confidence|</th><td>{{ c.mean_confidence_delta if c.mean_confidence_delta is not none else '–' }}</td></tr>
+        <tr><th>Agreement score</th><td>{{ c.agreement_score if (insp.roboflow_status == 'ok' and insp.yolo_status == 'ok') else 'n/a' }}</td></tr>
+        <tr><th>Fusion</th><td>{{ a.fusion.method|upper if a.fusion }}</td></tr>
+      </tbody></table>
+      {% if a.disagreement and a.disagreement.reasons %}<div class="alert alert-warning py-2 mb-0"><strong>{{ 'Significant disagreement' if a.disagreement.significant else 'Notes' }}</strong><ul class="mb-0 ps-3">{% for r in a.disagreement.reasons %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if c.class_conflicts %}<div class="mt-2"><strong>Class conflicts</strong><ul class="ps-3 mb-0">{% for cc in c.class_conflicts %}<li>Roboflow {{ cc.roboflow }} vs YOLO {{ cc.yolo }} (IoU {{ cc.iou }})</li>{% endfor %}</ul></div>{% endif %}
+    </div></div>
+  </div>
+</div>
+<div class="card mt-3 fe-reveal"><div class="card-header"><span><i class="bi bi-list-ul me-2"></i>All detections</span>
+  <div class="btn-group btn-group-sm" role="group" aria-label="Filter detections">
+    <button class="btn btn-ghost active" data-filter="all" type="button" aria-pressed="true">All</button>
+    <button class="btn btn-ghost" data-filter="fused" type="button" aria-pressed="false">Fused</button>
+    <button class="btn btn-ghost" data-filter="roboflow" type="button" aria-pressed="false">Roboflow raw</button>
+    <button class="btn btn-ghost" data-filter="yolo" type="button" aria-pressed="false">YOLO raw</button>
+  </div></div><div class="card-body p-0">
+  {% if insp.detections %}
+  <div class="table-responsive"><table class="table table-hover align-middle" id="detTable">
+    <thead><tr><th>Source</th><th>Class</th><th>Original class</th><th class="text-end">Confidence</th><th>Box (px)</th><th>Agreement</th><th>Severity</th></tr></thead>
+    <tbody>{% for d in insp.detections %}
+      <tr data-kind="{{ 'fused' if d.kind == 'fused' else d.model_source }}"><td>{{ 'fused' if d.kind == 'fused' else d.model_source }}</td><td>{{ d.class_name }}</td><td class="small">{{ d.original_class or '–' }}</td><td class="text-end">{{ '%.3f'|format(d.confidence) }}</td><td class="font-monospace small">{{ d.x1|round|int }},{{ d.y1|round|int }} – {{ d.x2|round|int }},{{ d.y2|round|int }}</td><td>{{ (d.match_status or '–')|replace('_', ' ') }}</td><td>{{ sev_badge(d.severity) if d.severity else '–' }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}{{ empty('Neither model reported a defect. This is not proof the fabric is defect-free.', 'check2-circle') }}{% endif %}
+</div></div>
+{% if vdata %}<script type="application/json" id="viewer-data">{{ vdata|tojson }}</script>{% endif %}
+{% endif %}
+{% endblock %}

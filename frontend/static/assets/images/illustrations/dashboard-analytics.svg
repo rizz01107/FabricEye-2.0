@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="t d">
+  <title id="t">Quality analytics</title>
+  <desc id="d">Original illustration: stacked panels with a trend line, bar chart and gauge.</desc>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  <rect x="30" y="30" width="300" height="170" rx="16" fill="#0f172a" stroke="#1e3a5f"/>
+  <polyline points="55,170 95,140 135,150 175,110 215,120 255,80 300,90" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320">
+    <animate attributeName="stroke-dashoffset" values="320;0" dur="2.2s" fill="freeze"/>
+  </polyline>
+  <g fill="#1e3a5f"><rect x="55" y="182" width="230" height="2"/></g>
+  <rect x="180" y="150" width="270" height="120" rx="16" fill="#111c30" stroke="#1e3a5f"/>
+  <g fill="url(#g)">
+    <rect x="205" y="215" width="22" height="35" rx="4"><animate attributeName="height" values="0;35" dur="1s" fill="freeze"/></rect>
+    <rect x="240" y="195" width="22" height="55" rx="4"/>
+    <rect x="275" y="225" width="22" height="25" rx="4"/>
+    <rect x="310" y="185" width="22" height="65" rx="4"/>
+  </g>
+  <circle cx="400" cy="210" r="34" fill="none" stroke="#1e3a5f" stroke-width="9"/>
+  <circle cx="400" cy="210" r="34" fill="none" stroke="#22c55e" stroke-width="9" stroke-dasharray="214" stroke-dashoffset="60" transform="rotate(-90 400 210)"/>
+  <text x="400" y="215" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">QI</text>
+</svg>

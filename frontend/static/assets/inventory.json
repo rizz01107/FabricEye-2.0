@@ -1,0 +1,182 @@
+[
+  {
+    "file": "assets/images/hero/hero-dark-twill-fabric.webp",
+    "category": "hero",
+    "description": "Dark twill fabric close-up (hero background)",
+    "ground_truth_boxes": [],
+    "dataset": "Textile (textile-cjszl-ehmyw)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+    "original_file": "WhatsApp-Image-2020-09-02-at-19-46-39-1-_jpeg_jpg.rf.ScrCkL0JKSM9Od2GOXEu.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 87152,
+    "size_px": "640x640",
+    "sha256": "ff89fd16319d1e2c"
+  },
+  {
+    "file": "assets/images/fabrics/fabric-denim-closeup-teal.webp",
+    "category": "fabrics",
+    "description": "Teal denim weave close-up from an inspection camera",
+    "ground_truth_boxes": [],
+    "dataset": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+    "original_file": "Camera-HT-SUA630C-0002-0001-Snapshot-20201231135533-3321975816730_JPG_jpg.rf.tO8BIgiNJgDuUYrCud7c.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 178906,
+    "size_px": "640x640",
+    "sha256": "50877d51769cda73"
+  },
+  {
+    "file": "assets/images/fabrics/fabric-striped-weave-tilda.webp",
+    "category": "fabrics",
+    "description": "Striped patterned fabric (TILDA), defect-free",
+    "ground_truth_boxes": [],
+    "dataset": "Patterned Fabric TILDA v2",
+    "source_url": "https://universe.roboflow.com/tilda-fabric-defect-detection-and-classification/patterned-fabric-tilda/dataset/2",
+    "original_file": "c3r3e0n29_jpg.rf.b07c55759a0a62f962c3336212f48a18.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "TILDA Fabric Defect Detection and Classification (Roboflow Universe)",
+    "bytes": 52518,
+    "size_px": "640x640",
+    "sha256": "8d55a3c5feb9fe4c"
+  },
+  {
+    "file": "assets/images/fabrics/fabric-grey-knit-closeup.webp",
+    "category": "fabrics",
+    "description": "Grey knitted fabric close-up",
+    "ground_truth_boxes": [],
+    "dataset": "Textile (textile-cjszl-ehmyw)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+    "original_file": "2_jpg.rf.5MncwYtY79trFP58Z1kU.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 212470,
+    "size_px": "640x640",
+    "sha256": "942cda4e9849522a"
+  },
+  {
+    "file": "assets/images/fabrics/fabric-cotton-violet.webp",
+    "category": "fabrics",
+    "description": "Violet cotton fabric on an inspection table",
+    "ground_truth_boxes": [],
+    "dataset": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+    "original_file": "IMG_4086_JPG.rf.ch7atDd8VHmsSGtr3ZIz.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 119340,
+    "size_px": "640x640",
+    "sha256": "2d55cf351fb46458"
+  },
+  {
+    "file": "assets/images/fabrics/fabric-dark-weave-macro.webp",
+    "category": "fabrics",
+    "description": "Dark woven fabric macro",
+    "ground_truth_boxes": [],
+    "dataset": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+    "original_file": "1351_jpg.rf.NeEEJCnfzafNP7EIYRP2.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 200388,
+    "size_px": "640x640",
+    "sha256": "f30dc3d03288fd41"
+  },
+  {
+    "file": "assets/images/defects/defect-hole-denim.webp",
+    "category": "defects",
+    "description": "Hole in denim",
+    "ground_truth_boxes": [
+      "hole"
+    ],
+    "dataset": "Textile (textile-cjszl-ehmyw)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+    "original_file": "9_jpg.rf.WuchkcqvfNhvnCxO3DA3.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 188244,
+    "size_px": "640x640",
+    "sha256": "63c337ad25d61e14"
+  },
+  {
+    "file": "assets/images/defects/defect-stain-denim.webp",
+    "category": "defects",
+    "description": "Stain on denim",
+    "ground_truth_boxes": [
+      "stain"
+    ],
+    "dataset": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+    "original_file": "Camera-HT-SUA630C-0002-0001-Snapshot-20201231135533-3321975816730_JPG_jpg.rf.SglPsZjjCwmnjAMTSVWZ.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 180638,
+    "size_px": "640x640",
+    "sha256": "1845da367ab9e86e"
+  },
+  {
+    "file": "assets/images/defects/defect-knot-twill.webp",
+    "category": "defects",
+    "description": "Yarn knot on twill",
+    "ground_truth_boxes": [
+      "knot"
+    ],
+    "dataset": "Textile (textile-cjszl-ehmyw)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+    "original_file": "18_jpg.rf.Adt5djELC8xhk6YW7uXR.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 188474,
+    "size_px": "640x640",
+    "sha256": "dd826a007f9e22fb"
+  },
+  {
+    "file": "assets/images/defects/defect-knot-dark-twill.webp",
+    "category": "defects",
+    "description": "Knot on dark twill",
+    "ground_truth_boxes": [
+      "knot"
+    ],
+    "dataset": "Textile (textile-cjszl-ehmyw)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/textile-cjszl-ehmyw",
+    "original_file": "WhatsApp-Image-2020-09-02-at-19-46-39-1-_jpeg_jpg.rf.hNiCGBwaxomlrYUQvvsA.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 87604,
+    "size_px": "640x640",
+    "sha256": "d20f96fdd8f79781"
+  },
+  {
+    "file": "assets/images/defects/defect-pulled-thread.webp",
+    "category": "defects",
+    "description": "Pulled / thick thread",
+    "ground_truth_boxes": [
+      "thread_defect"
+    ],
+    "dataset": "fabric defect (fabric-defect-fvlhp-rlhkv)",
+    "source_url": "https://universe.roboflow.com/hammad-mehdi/fabric-defect-fvlhp-rlhkv",
+    "original_file": "1225009-19-1-_jpg.rf.5MvXL42KrKlp4tPqYaUk.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "Roboflow user hammad-mehdi",
+    "bytes": 202408,
+    "size_px": "640x640",
+    "sha256": "7c97bff057079435"
+  },
+  {
+    "file": "assets/images/defects/defect-foreign-fibre-striped.webp",
+    "category": "defects",
+    "description": "Foreign fibre on striped fabric",
+    "ground_truth_boxes": [
+      "foreign_body"
+    ],
+    "dataset": "Patterned Fabric TILDA v2",
+    "source_url": "https://universe.roboflow.com/tilda-fabric-defect-detection-and-classification/patterned-fabric-tilda/dataset/2",
+    "original_file": "c3r3e4n22_jpg.rf.c0d87f1ebd62b3465010cee0dfe190b2.jpg",
+    "license": "CC BY 4.0",
+    "attribution": "TILDA Fabric Defect Detection and Classification (Roboflow Universe)",
+    "bytes": 41066,
+    "size_px": "640x640",
+    "sha256": "1217dcd83a0f09f3"
+  }
+]

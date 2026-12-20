@@ -1,0 +1,40 @@
+/* FabricEye 2.0 - responsive behaviour */
+@media (max-width: 1199.98px) {
+  .fe-hero-art { width: 38%; opacity: .55; }
+}
+@media (max-width: 991.98px) {
+  .fe-sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: var(--fe-shadow); }
+  body.fe-nav-open .fe-sidebar { transform: none; }
+  body.fe-collapsed .fe-sidebar { width: var(--fe-sidebar); }
+  body.fe-collapsed .fe-sidebar .fe-brand span, body.fe-collapsed .fe-nav-label, body.fe-collapsed .fe-nav-link span, body.fe-collapsed .fe-sidebar-foot { display: revert; }
+  .fe-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 1025; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  body.fe-nav-open .fe-backdrop { opacity: 1; pointer-events: auto; }
+  .fe-content { padding: 1.1rem; }
+  .fe-topbar { padding: .6rem 1rem; }
+  .fe-login-page { grid-template-columns: 1fr; }
+  .fe-login-hero { min-height: 300px; padding: 1.75rem; }
+  .fe-hero-art { display: none; }
+}
+@media (min-width: 992px) {
+  .fe-backdrop, .fe-only-mobile { display: none !important; }
+}
+@media (max-width: 767.98px) {
+  .fe-hero { padding: 1.5rem 1.25rem; border-radius: 18px; }
+  .fe-stat-value { font-size: 1.6rem; }
+  .fe-verdict .fe-verdict-word { font-size: 2rem; }
+  .fe-viewer { aspect-ratio: 1 / 1; }
+  .fe-chart { height: 240px; }
+  .fe-topbar .fe-hide-sm { display: none !important; }
+  .table td, .table th { padding: .55rem .6rem; }
+  .fe-login-hero .fe-feature-list { display: none; }
+}
+@media (max-width: 575.98px) {
+  .fe-content { padding: .85rem; }
+  .card-body { padding: .9rem; }
+  .fe-stat { padding: .95rem; }
+  .fe-stat .fe-stat-icon { width: 34px; height: 34px; font-size: 1rem; }
+  .fe-gauge { width: 96px; height: 96px; } .fe-gauge > div { width: 74px; height: 74px; font-size: 1.1rem; }
+  .fe-compare-range { width: 80%; }
+}
+img, svg, canvas, video { max-width: 100%; }
+.table-responsive { -webkit-overflow-scrolling: touch; }

@@ -1,0 +1,44 @@
+{% macro decision_badge(d, resolved=0) -%}
+  {%- set cls = {'PASS':'pass','REJECT':'reject','REVIEW':'review'}.get(d, 'na') -%}
+  <span class="fe-decision {{ cls }}">{{ d or 'N/A' }}</span>{% if d == 'REVIEW' and resolved %} <span class="badge text-bg-secondary" data-bs-toggle="tooltip" data-bs-title="A person has recorded a review outcome">reviewed</span>{% endif %}
+{%- endmacro %}
+
+{% macro sev_badge(s) -%}
+  <span class="fe-sev {{ s or '' }}">{{ (s or '-')|capitalize }}</span>
+{%- endmacro %}
+
+{% macro status_badge(s) -%}
+  {%- set cls = {'ok':'success','not_configured':'secondary','unavailable':'warning','error':'danger'}.get(s, 'secondary') -%}
+  <span class="badge text-bg-{{ cls }}">{{ (s or '-')|replace('_', ' ') }}</span>
+{%- endmacro %}
+
+{% macro empty(msg, icon='inbox', action=None, action_label=None) -%}
+  <div class="fe-empty"><div class="fe-empty-ico"><i class="bi bi-{{ icon }}"></i></div><div>{{ msg }}</div>
+  {% if action %}<a class="btn btn-primary btn-sm mt-3" href="{{ action }}">{{ action_label }}</a>{% endif %}</div>
+{%- endmacro %}
+
+{% macro viewer(id, view_data_id, initial='fused') -%}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2" data-viewer="{{ id }}">
+  <div class="nav nav-pills fe-tabs" role="tablist" aria-label="Image view">
+    {% for k, label in [('fused','Fused'),('original','Original'),('roboflow','Roboflow'),('yolo','Custom YOLO'),('heatmap','Heatmap'),('compare','Compare')] %}
+    <button class="nav-link {{ 'active' if k == initial }}" type="button" role="tab" aria-selected="{{ 'true' if k == initial else 'false' }}" data-view="{{ k }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <span class="small text-secondary"><i class="bi bi-mouse"></i> scroll to zoom · drag to pan · keys + − 0</span>
+</div>
+<div class="fe-viewer" id="{{ id }}" data-source="{{ view_data_id }}" data-initial="{{ initial }}" tabindex="0" aria-label="Inspection image viewer" aria-describedby="{{ id }}-caption">
+  <div class="fe-viewer-stage">
+    <div class="fe-viewer-layer" data-layer="base"><div class="fe-frame"><img alt="Inspection image"><svg aria-hidden="false" role="group" aria-label="Detections"></svg></div></div>
+    <div class="fe-viewer-layer hidden" data-layer="top"><div class="fe-frame"><img alt="Fused annotated image"></div></div>
+  </div>
+  <div class="fe-compare-handle d-none"></div>
+  <input type="range" class="form-range fe-compare-range d-none" min="0" max="100" value="50" aria-label="Comparison position">
+  <div class="fe-viewer-tools">
+    <button type="button" data-zoom="in" aria-label="Zoom in" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Zoom in"><i class="bi bi-zoom-in"></i></button>
+    <button type="button" data-zoom="out" aria-label="Zoom out" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Zoom out"><i class="bi bi-zoom-out"></i></button>
+    <button type="button" data-zoom="reset" aria-label="Reset zoom" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reset view"><i class="bi bi-arrows-angle-contract"></i></button>
+  </div>
+  <div class="fe-zoom-label">100%</div>
+</div>
+<div class="small text-secondary mt-2" id="{{ id }}-caption" aria-live="polite"></div>
+{%- endmacro %}

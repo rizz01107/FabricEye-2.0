@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import decision_badge, empty %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set s = data.summary %}
+<section class="fe-hero fe-reveal" aria-label="Overview">
+  <span class="fe-orb a"></span><span class="fe-orb b"></span>
+  <img class="fe-hero-art" src="{{ url_for('static', filename='assets/images/illustrations/inspection-machine.svg') }}" alt="">
+  <span class="fe-chip"><span class="fe-dot {{ 'ok' if model_status.yolo_trained else 'bad' }}"></span>{{ 'Inspection system online' if model_status.yolo_trained else 'Custom model unavailable' }}</span>
+  <h1 class="mt-3 mb-2">Welcome back, <span class="text-grad">{{ current_user.full_name or current_user.username }}</span></h1>
+  <p class="mb-4">{% if s.total %}{{ s.total }} completed inspection{{ '' if s.total == 1 else 's' }} on record, {{ s.pending_review }} waiting for human review.{% else %}No inspections yet. Upload a fabric image to run both detection models.{% endif %}</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('inspection_new') }}" class="btn btn-primary"><i class="bi bi-camera me-1"></i>New inspection</a>
+    {% if s.pending_review %}<a href="{{ url_for('history', decision='REVIEW') }}" class="btn btn-ghost"><i class="bi bi-hourglass-split me-1"></i>Review queue ({{ s.pending_review }})</a>{% endif %}
+  </div>
+</section>
+
+<div class="row g-3 mb-3">
+  {% for label, key, cls, icon, href, sub in [
+      ('Total inspections', 'total', '', 'clipboard-data', url_for('history'), 'all completed'),
+      ('Passed', 'passed', 'pass', 'check2-circle', url_for('history', decision='PASS'), 'meets criteria'),
+      ('Rejected', 'rejected', 'reject', 'x-octagon', url_for('history', decision='REJECT'), 'exceeds limits'),
+      ('Pending reviews', 'pending_review', 'review', 'hourglass-split', url_for('history', decision='REVIEW'), 'of ' ~ s.review_total ~ ' flagged')] %}
+  <div class="col-6 col-xl-3">
+    <a class="card fe-stat fe-hover fe-reveal {{ cls }}" href="{{ href }}">
+      <div class="fe-stat-icon"><i class="bi bi-{{ icon }}"></i></div>
+      <div class="fe-stat-label">{{ label }}</div>
+      <div class="fe-stat-value" data-count="{{ s[key] }}">{{ s[key] }}</div>
+      <div class="fe-stat-sub">{{ sub }}</div><span class="fe-spark"></span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-activity me-2"></i>Quality trend · 30 days</span><a class="small" href="{{ url_for('analytics') }}">Analytics</a></div><div class="card-body">
+    {% if data.trends %}<div class="fe-chart"><canvas id="trendChart" aria-label="Daily outcomes and average Quality Index" role="img"></canvas></div>{% else %}{{ empty('No inspections in the last 30 days.', 'activity') }}{% endif %}
+  </div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-bar-chart me-2"></i>Defect distribution</span></div><div class="card-body">
+    {% if data.defects %}<div class="fe-chart"><canvas id="defectChart" aria-label="Fused detections by defect type" role="img"></canvas></div>{% else %}{{ empty('No defects recorded yet.', 'bar-chart') }}{% endif %}
+  </div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-clock-history me-2"></i>Recent inspections</span><a href="{{ url_for('history') }}" class="small">View all</a></div><div class="card-body">
+    {% if data.recent %}<div class="row g-2">
+      {% for r in data.recent %}<div class="col-md-6"><a class="fe-insp-card fe-hover" href="{{ url_for('results', inspection_id=r.id) }}">
+        {% if r.annotated_path %}<img src="{{ url_for('media', rel=r.annotated_path) }}" alt="" loading="lazy">{% endif %}
+        <div class="flex-grow-1 min-w-0"><div class="fw-semibold text-truncate">{{ r.inspection_code }}</div>
+          <div class="small text-secondary text-truncate">{{ r.lot_number }} / {{ r.roll_number }} · {{ r.inspection_date }} · {{ r.defects }} defect{{ '' if r.defects == 1 else 's' }}</div></div>
+        <div class="text-end"><div>{{ decision_badge(r.decision) }}</div><div class="small text-secondary mt-1">QI {{ r.quality_index }}</div></div>
+      </a></div>{% endfor %}
+    </div>{% else %}{{ empty('No inspections yet. Start with a new inspection.', 'camera', url_for('inspection_new'), 'Run first inspection') }}{% endif %}
+  </div></div></div>
+  <div class="col-xl-4"><div class="card h-100 fe-reveal"><div class="card-header"><span><i class="bi bi-cpu me-2"></i>Model performance summary</span><a href="{{ url_for('model_performance') }}" class="small">Details</a></div><div class="card-body">
+    {% set y = models.yolo %}{% set ev = models.evaluation %}
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="fe-gauge" data-v="{{ (ev.overall.mAP50 * 100) if ev else 0 }}"><div>{{ '%.0f'|format(ev.overall.mAP50 * 100) if ev else '–' }}</div></div>
+      <div><div class="fw-semibold">Custom YOLO <span class="badge text-bg-{{ 'success' if y.trained else 'danger' }} ms-1">{{ 'trained' if y.trained else 'not trained' }}</span></div>
+        <div class="small text-secondary">{% if ev %}mAP@50 on the independent test set (%). P {{ '%.2f'|format(ev.overall.precision) }} · R {{ '%.2f'|format(ev.overall.recall) }}{% else %}No test evaluation yet.{% endif %}</div></div>
+    </div>
+    <div class="d-flex justify-content-between small mb-1"><span>Roboflow</span><span class="badge text-bg-{{ 'success' if models.roboflow.configured else 'secondary' }}">{{ 'configured' if models.roboflow.configured else 'not configured' }}</span></div>
+    {% for m in data.models %}<div class="d-flex justify-content-between small text-secondary"><span>{{ m.model_source }} runs</span><span>{{ m.ok }}/{{ m.runs }} ok · {{ m.avg_latency_ms or '–' }} ms</span></div>{% else %}<div class="small text-secondary">No inference runs recorded.</div>{% endfor %}
+    <div class="d-flex justify-content-between small mt-1"><span>Mean model agreement</span><span>{{ data.agreement.mean_agreement if data.agreement.n else 'n/a' }}</span></div>
+    {% if data.density.total %}<hr><div class="small-caps mb-2">Defect location density</div><div class="fe-grid-heat" id="densityGrid" role="img" aria-label="Where fused defect centres fall across all images"></div><div class="small text-secondary mt-1">{{ data.density.total }} fused defect centres, all images normalised.</div>{% endif %}
+  </div></div></div>
+</div>
+
+{% if gallery %}
+<div class="card fe-reveal"><div class="card-header"><span><i class="bi bi-images me-2"></i>Defect reference library</span><span class="small text-secondary">Real dataset photos · yellow boxes are the datasets' human ground-truth labels, not model output</span></div>
+  <div class="card-body"><div class="row g-2">
+    {% for g in gallery %}<div class="col-6 col-md-4 col-xl-2"><figure class="fe-gallery-card m-0"><img src="{{ url_for('static', filename=g.file) }}" alt="{{ g.description }} (dataset ground-truth annotation)" loading="lazy"><figcaption>{{ g.description }}</figcaption></figure></div>{% endfor %}
+  </div></div></div>
+{% endif %}
+<script type="application/json" id="chart-data">{{ {'trends': data.trends, 'defects': data.defects, 'density': data.density}|tojson }}</script>
+{% endblock %}

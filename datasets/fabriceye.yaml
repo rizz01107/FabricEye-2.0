@@ -1,0 +1,12 @@
+path: /home/claude/FabricEye-2.0/datasets
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: hole
+  1: stain
+  2: knot
+  3: line
+  4: thread_defect
+  5: broken_yarn
+  6: foreign_body

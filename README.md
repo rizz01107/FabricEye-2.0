@@ -23,9 +23,9 @@ Manual fabric inspection is slow and inconsistent: inspectors can miss small def
 
 | Dashboard | Fused Results |
 | --- | --- |
-| ![Dashboard](reports/screenshots/dashboard.png) | ![Fused results](reports/screenshots/results_fused.png) |
+| ![Dashboard](reports/screenshots/desktop_dashboard.png) | ![Fused results](reports/screenshots/desktop_results.png) |
 | **History** | **Analytics** |
-| ![History](reports/screenshots/history.png) | ![Analytics](reports/screenshots/analytics.png) |
+| ![History](reports/screenshots/desktop_history.png) | ![Analytics](reports/screenshots/desktop_analytics.png) |
 
 ## Features
 

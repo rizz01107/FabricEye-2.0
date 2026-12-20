@@ -185,11 +185,11 @@ Performance figures, where they exist, live in those evaluation/QA documents and
 | Member | Role |
 | --- | --- |
 | Muhammad Rizwan ([@rizz01107](https://github.com/rizz01107)) | Team Leader |
-| Ibrahim | Team Member |
-| Usman | Team Member |
-| Affan | Team Member |
-| Adeela | Team Member |
-| Alishba | Team Member |
+| Amina Abdul Ghaffar ([@Aminaghaffar-hashtag12345678](https://github.com/Aminaghaffar-hashtag12345678)) | Team Member |
+| Ayesha Batool ([@ayeshabatool567](https://github.com/ayeshabatool567)) | Team Member |
+| Afaq Akram ([@afaq-akram26](https://github.com/afaq-akram26)) | Team Member |
+| Salman Khan ([@SalmanHabib5618](https://github.com/SalmanHabib5618)) | Team Member |
+| Ikhtiar Zeb ([@ikhtarzab-eng](https://github.com/ikhtarzab-eng)) | Team Member |
 
 ## Acknowledgements
 
